@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Cemetery That Never Was - M. Saad Khan</title>
+    <style>
+        :root {
+        --text-main: #08303b; --text-muted: #345f6b; --text-light: #4f7f8c;
+        --bg-main: #d4e6ea; --border-color: #b4cdd3;
+        --accent-orange: #aa1c54; --accent-bg: #c5dce1;
+        --font-serif: "Georgia", "Times New Roman", serif;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-mono: "Menlo", "Consolas", "Courier New", monospace;
+        }
+
+.article-header {
+    margin-bottom: 3rem;
+}
+
+.article-h1 {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    font-weight: normal;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+    margin: 0 0 1rem 0;
+}
+
+.article-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.article-meta .meta-dot {
+    margin: 0 0.5rem;
+    opacity: 0.6;
+}
+
+.article-tension {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    border-left: 2px solid var(--accent-orange);
+    padding-left: 1rem;
+    margin: 0;
+}
+
+.article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.article-tags span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    text-transform: lowercase;
+}
+
+.article-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.article-nav a {
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.article-nav a:hover {
+    color: var(--text-main);
+}
+
+.article-nav .nav-index {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .article-h1 { font-size: 1.5rem; }
+    .article-tension { font-size: 1.05rem; }
+    .article-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+}
+
+        figure {
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        figure img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        .fig-scroll {
+            width: 100%;
+        }
+
+        .fig-gulo {
+            display: block;
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            margin: 0 auto;
+            --f-teal: #bfe6d8; --k-teal: #0f6e56;
+            --f-gray: #e6eaec; --k-gray: #5f6b73;
+            --f-red: #f5c6c2; --k-red: #a32d2d;
+        }
+
+        body.dark-mode .fig-gulo {
+            --f-teal: #0c3b32; --k-teal: #5dcaa5;
+            --f-gray: #2b2e31; --k-gray: #9aa1a6;
+            --f-red: #4a1c1c; --k-red: #f09595;
+        }
+
+        .fig-gulo .c-teal { fill: var(--f-teal); stroke: var(--k-teal); stroke-width: 0.5; }
+        .fig-gulo .c-gray { fill: var(--f-gray); stroke: var(--k-gray); stroke-width: 0.5; }
+        .fig-gulo .c-red  { fill: var(--f-red);  stroke: var(--k-red);  stroke-width: 0.5; }
+        .fig-gulo .missing { fill: none; stroke: var(--text-muted); stroke-width: 0.5; stroke-dasharray: 4 3; }
+        .fig-gulo .leader { stroke: var(--text-light); stroke-width: 0.5; stroke-dasharray: 3 3; fill: none; }
+        .fig-gulo text { font-family: var(--font-sans); }
+        .fig-gulo .th { font-size: 14px; font-weight: 500; fill: var(--text-main); }
+        .fig-gulo .ts { font-size: 12px; fill: var(--text-muted); }
+
+        @media (max-width: 600px) {
+            .fig-scroll { overflow-x: auto; }
+            .fig-gulo { min-width: 560px; }
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-size: 0.875rem;
+            color: #6b6b6b;
+        }
+
+        blockquote.substack-quote {
+            margin: 1.5rem 0;
+            padding: 4px 0 4px 18px;
+            border-left: 3px solid #292929;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        blockquote.substack-quote p {
+            margin: 0;
+        }
+
+        html {
+            scrollbar-gutter: stable;
+        }
+
+        body.dark-mode {
+            --text-main: #e5e5e5;
+            --text-muted: #a3a3a3;
+            --text-light: #737373;
+            --bg-main: #121212;
+            --border-color: #2e2e2e;
+            --accent-bg: #1e1e1e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-serif);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            z-index: 1;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav-tag {
+            display: inline-block;
+            margin-left: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+            padding: 0.1rem 0.4rem;
+            border-radius: 2px;
+            line-height: 1.4;
+        }
+
+        .nav-list li.has-tag a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        #gameCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            display: block;
+            transition: opacity 0.8s ease;
+        }
+        @media (max-width: 768px) {
+            #gameCanvas {
+                display: none;
+            }
+        }
+        .container {
+            display: flex;
+            max-width: 900px;
+            margin: 3.5rem auto 4.5rem auto;
+            padding: 0 2rem;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar {
+            width: 180px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 2rem;
+            align-self: flex-start;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+        }
+
+        .site-title {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0.5rem 0;
+        }
+        .nav-list li {
+            margin-bottom: 0.3rem;
+        }
+        .nav-list a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            display: inline-block;
+            padding: 0.16rem 0;
+            line-height: 1.4;
+        }
+        .nav-list a:hover {
+            color: var(--text-main);
+        }
+        .active-link {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            color: var(--text-main) !important;
+        }
+        .nav-icon {
+            font-size: 0.8em;
+            margin-left: 3px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 2rem 0;
+        }
+
+        .toggle-light {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0.5rem 0;
+            font-family: inherit;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            max-width: 650px;
+        }
+    .mobile-topbar {
+        display: none;
+    }
+
+        @media (max-width: 768px) {
+            .mobile-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                z-index: 60;
+                background: var(--bg-main);
+                border-bottom: 1px solid var(--border-color);
+                padding: 0.75rem 1.25rem;
+                margin: -2rem -1.5rem 1.5rem -1.5rem;
+            }
+
+            .mobile-topbar .brand {
+                font-family: var(--font-serif);
+                font-size: 1rem;
+            color: var(--text-muted);
+            }
+
+            .mobile-topbar .hamburger {
+                position: static;
+                display: flex;
+            }
+        }
+        .mobile-site-title {
+            display: none;
+        }
+
+        .prose {
+            margin-bottom: 5rem;
+        }
+        .prose p {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        .prose a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            color: var(--text-main);
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+        }
+
+        .site-footer {
+            margin-top: 4.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-start;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            position: fixed;
+            z-index: 100;
+            transition: none;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform-origin: center;
+        }
+
+        .sidebar-open .hamburger span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .sidebar-open .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+        .sidebar-open .hamburger span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.4);
+            z-index: 49;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 2rem;
+                margin: 2rem auto;
+                padding: 0 1.5rem;
+            }
+
+            .sidebar .site-title {
+                display: none;
+            }
+
+            .mobile-site-title {
+                display: block;
+                text-align: center;
+                font-size: 1.2rem;
+                margin-bottom: 1.5rem;
+                padding-right: 3.5rem;
+                padding-left: 1rem;
+            }
+            .mobile-site-title a {
+                color: var(--text-muted);
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 250px;
+                height: 100vh;
+                background: var(--bg-main);
+                padding: 2rem 1.5rem;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                z-index: 50;
+                overflow-y: auto;
+                border-right: 1px solid var(--border-color);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar-open .sidebar {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+                right: 1.5rem;
+                top: 2.6rem;
+            }
+
+            .sidebar-open .hamburger {
+                right: 1.5rem !important;
+                top: 2.6rem !important;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+                opacity: 1;
+            }
+
+            .main-content {
+                max-width: 100%;
+                padding-top: 0.5rem;
+            }
+
+            .prose p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .mobile-site-title {
+                font-size: 1.05rem;
+                padding-right: 3rem;
+                padding-left: 0.5rem;
+            }
+            .nav-list a {
+                font-size: 0.9rem;
+            }
+            .toggle-light {
+                font-size: 0.9rem;
+            }
+            .prose p {
+                font-size: 0.95rem;
+            }
+            .hamburger {
+                right: 1rem;
+                top: 2.2rem;
+            }
+            .sidebar-open .hamburger {
+                right: 1rem !important;
+                top: 2.2rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="container">
+        <nav class="sidebar" id="sidebar">
+            <div class="site-title"><a href="../">M. Saad Khan</a></div>
+
+            <ul class="nav-list">
+                <li><a href="../about">About</a></li>
+                <li><a href="../field_notes" class="active-link">Field Notes</a></li>
+                <li><a href="../longreads">Long Reads</a></li>
+                <li><a href="../research">Research</a></li>
+                <li><a href="../read_picks">Read Picks</a></li>
+                <li><a href="../rabbit-holes">Rabbit Holes</a></li>
+                <li class="has-tag"><a href="#"><span>Consultancy </span><span class="nav-tag">soon</span></a></li>
+                <li class="has-tag"><a href="../tio"><span>Book <span class="nav-icon">↗</span></span></a></li>
+                <li class="has-tag"><a href="#"><span>Course <span class="nav-icon">↗</span></span><span class="nav-tag">soon</span></a></li>
+            </ul>
+
+            <hr class="divider" />
+
+            <ul class="nav-list">
+                <li><a href="https://www.linkedin.com/in/saadk985/">LinkedIn <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://substack.com/@saadk985">Substack <span class="nav-icon">↗</span></a></li>
+                <li><a href="mailto:msaadkhan985@gmail.com">Email <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://github.com/saadk985">GitHub <span class="nav-icon">↗</span></a></li>
+            </ul>
+
+            <button class="toggle-light">
+                <span>☾</span> Toggle Dark
+            </button>
+        </nav>
+
+        <main class="main-content">
+
+<div class="mobile-topbar">
+    <a href="../" class="brand">M. Saad Khan</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</div>
+
+        <header class="article-header">
+            <h1 class="article-h1">The Cemetery That Never Was</h1>
+
+            <div class="article-meta">
+                <span>2026.12.03</span>
+                <span class="meta-dot">·</span>
+                <span>6 min read</span>
+            </div>
+        </header>
+
+            <div class="prose">
+                <p>The rats on those ships were fine.</p>
+                <p>That is the detail I cannot get past. For about three centuries, crews sailed out of sight of land and came home as a lesson in anatomy: gums swelling over the teeth, bruises blooming under the skin, old wounds from decades earlier splitting open as if they had never healed. In 1747 a naval surgeon named James Lind took twelve sick sailors, paired them off, and gave each pair a different remedy. The pair who got oranges and lemons stood up and went back to work. Nobody knew why.</p>
+                <p>And all that time, down in the dark below the deck, the rats ate the same rotten biscuit and never once got scurvy. A rat makes its own vitamin C. Its liver assembles the molecule out of glucose, quietly, all day, with no help from the menu. A sailor cannot.</p>
+                <p>Here is what makes it strange. The sailor carries the instructions too. They sit on chromosome 8, at the same address where a rat keeps its working copy. They just don't work, and they haven't for something like sixty million years.</p>
+
+                <h2>A tombstone you can still read</h2>
+
+                <p>The gene is called <em>GULO</em>, after an enzyme with a name too long to be kind to you, the last step on the assembly line that turns glucose into vitamin C. In a rat, <em>GULO</em> is intact. In us, the same plot holds <em>GULOP</em>, where the P stands for pseudogene, which means, roughly, a gene-shaped corpse.</p>
+                <p>How do you know it is a corpse? You line it up against a living relative and look for the damage. Whole chunks are missing. Letters have been deleted or inserted, and that matters more than it sounds, because a cell reads DNA three letters at a time. Take THE RED FOX ATE THE HEN, drop a single letter, the R, and keep reading in threes: THE EDF OXA TET HEH EN. Everything after the break is noise. Elsewhere a stop sign has appeared in the middle of a sentence, and the machinery reading it simply halts.</p>
+                <figure>
+                    <div class="fig-scroll">
+                    <svg class="fig-gulo" viewBox="0 0 680 372" role="img" aria-labelledby="gulo-title gulo-desc"><title id="gulo-title">Rat GULO aligned against human GULOP</title><desc id="gulo-desc">A schematic alignment of the working rat vitamin C gene against the broken human copy. Some blocks of the human gene are missing, some survive but cannot be read, and markers show frame-breaking changes and premature stop signals. A small inset shows how deleting one letter scrambles a sentence read in threes.</desc><text class="th" x="40" y="34">Rat GULO: working copy</text><line class="leader" x1="65" y1="84" x2="65" y2="160"/><line class="leader" x1="125" y1="84" x2="125" y2="140"/><line class="leader" x1="185" y1="84" x2="185" y2="160"/><line class="leader" x1="245" y1="84" x2="245" y2="160"/><line class="leader" x1="305" y1="84" x2="305" y2="140"/><line class="leader" x1="365" y1="84" x2="365" y2="160"/><line class="leader" x1="425" y1="84" x2="425" y2="160"/><line class="leader" x1="485" y1="84" x2="485" y2="160"/><line class="leader" x1="545" y1="84" x2="545" y2="140"/><line class="leader" x1="605" y1="84" x2="605" y2="160"/><rect class="c-teal" x="40" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="100" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="160" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="220" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="280" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="340" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="400" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="460" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="520" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="580" y="46" width="50" height="36" rx="4"/><rect class="c-teal" x="40" y="162" width="50" height="36" rx="4"/><rect class="c-teal" x="100" y="162" width="50" height="36" rx="4"/><rect class="c-gray" x="160" y="162" width="50" height="36" rx="4"/><rect class="missing" x="220" y="162" width="50" height="36" rx="4"/><rect class="c-gray" x="280" y="162" width="50" height="36" rx="4"/><rect class="missing" x="340" y="162" width="50" height="36" rx="4"/><rect class="c-gray" x="400" y="162" width="50" height="36" rx="4"/><rect class="missing" x="460" y="162" width="50" height="36" rx="4"/><rect class="c-gray" x="520" y="162" width="50" height="36" rx="4"/><rect class="c-gray" x="580" y="162" width="50" height="36" rx="4"/><polygon class="c-red" points="118,156 132,156 125,143"/><rect class="c-red" x="299" y="144" width="12" height="12"/><polygon class="c-red" points="538,156 552,156 545,143"/><text class="th" x="40" y="222">Human GULOP: the ruin</text><text class="ts" x="640" y="222" text-anchor="end">Schematic, not to scale</text><text class="ts" x="40" y="262">Delete one letter, keep reading in threes</text><rect class="c-teal" x="40" y="272" width="52" height="24" rx="4"/><rect class="c-teal" x="98" y="272" width="52" height="24" rx="4"/><rect class="c-teal" x="156" y="272" width="52" height="24" rx="4"/><rect class="c-teal" x="214" y="272" width="52" height="24" rx="4"/><rect class="c-teal" x="272" y="272" width="52" height="24" rx="4"/><rect class="c-teal" x="330" y="272" width="52" height="24" rx="4"/><text class="th" x="66" y="289" text-anchor="middle">THE</text><text class="th" x="124" y="289" text-anchor="middle">RED</text><text class="th" x="182" y="289" text-anchor="middle">FOX</text><text class="th" x="240" y="289" text-anchor="middle">ATE</text><text class="th" x="298" y="289" text-anchor="middle">THE</text><text class="th" x="356" y="289" text-anchor="middle">HEN</text><rect class="c-teal" x="40" y="304" width="52" height="24" rx="4"/><rect class="c-red" x="98" y="304" width="52" height="24" rx="4"/><rect class="c-red" x="156" y="304" width="52" height="24" rx="4"/><rect class="c-red" x="214" y="304" width="52" height="24" rx="4"/><rect class="c-red" x="272" y="304" width="52" height="24" rx="4"/><rect class="c-red" x="330" y="304" width="52" height="24" rx="4"/><text class="th" x="66" y="321" text-anchor="middle">THE</text><text class="th" x="124" y="321" text-anchor="middle">EDF</text><text class="th" x="182" y="321" text-anchor="middle">OXA</text><text class="th" x="240" y="321" text-anchor="middle">TET</text><text class="th" x="298" y="321" text-anchor="middle">HEH</text><text class="th" x="356" y="321" text-anchor="middle">EN</text><rect class="c-teal" x="420" y="262" width="18" height="12" rx="3"/><text class="ts" x="446" y="272">Matches the rat gene</text><rect class="c-gray" x="420" y="282" width="18" height="12" rx="3"/><text class="ts" x="446" y="292">Present but unreadable</text><rect class="missing" x="420" y="302" width="18" height="12" rx="3"/><text class="ts" x="446" y="312">Missing entirely</text><polygon class="c-red" points="420,334 434,334 427,322"/><text class="ts" x="446" y="332">Frame-breaking change</text><rect class="c-red" x="421" y="342" width="12" height="12"/><text class="ts" x="446" y="352">Premature stop signal</text></svg>
+                    </div>
+                    <figcaption>Courtesy: Claude</figcaption>
+                </figure>
+                <p>The ruin sits exactly where the rat's working gene sits, among neighbours that still match. That is how we know what it used to be: same plot, same surroundings, lights off.</p>
+                <p>And it is not only us. The break happened in the ancestor of all monkeys and apes, while lemurs, our more distant cousins, still make their own. Guinea pigs lost the gene separately. So did some bats, and some birds. One gene dying once could be an accident. Dying again and again, in lineages that never met, starts to look like a pattern: the gene was easy to lose, and each time, affordable.</p>
+                <p>The usual explanation is fruit. Think of a working gene as a subscription rather than a possession. Every generation, natural selection checks that you are still paying, by quietly removing the individuals whose copy is broken. If the diet is covering the bill anyway, the checking stops. A mutation that would once have been a death sentence becomes weather, free to drift through a population and, by luck, become everyone's. I should say this is a plausible story and not a proven one.</p>
+
+                <h2>The diary of a dead gene</h2>
+
+                <p>Here is the part I like best. Once selection stops watching, a gene decays at the background pace of mutation, no faster and no slower, which turns it into a clock. Count the differences between the dead copy and its living relatives, factor in how quickly DNA changes in that lineage, and you can estimate roughly when the lights went out. The numbers are fuzzy and lean on assumptions, but the principle is wonderful: a pseudogene is a gravestone whose date has worn partly away, and you read what is left with arithmetic.</p>
+                <p>Much of my work, stripped to the studs, is this: two sequences on a screen and a long look at where they disagree.</p>
+
+                <h2>A field, not a headstone</h2>
+
+                <p><em>GULOP</em> is a single grave. The olfactory receptors are a field. Smell works through a large family of receptor genes, each tuned to a slice of the chemical world, and the human genome holds about four hundred that work. It holds roughly as many that don't. A mouse has well over a thousand working ones, and an African elephant something like two thousand, five times our count. We are not the species that built a small nose. We are the species that kept the ruins of a large one.</p>
+                <p>One idea, published in 2004, is that this was a trade. When some primates gained full three-colour vision, the eyes took over part of the work of finding ripe fruit and reading the world, and the nose was allowed to let go of things. It is a tidy story. Later analyses made the pattern messier, and I would file it under attractive and unsettled.</p>
+
+                <h2>Your graveyard is not mine</h2>
+
+                <p>What stopped me when I first read about this is that the funeral is not over. For a good number of olfactory receptors, some people carry a working version and others carry a broken one. Geneticists call these segregating pseudogenes, genes caught in the act of dying. You can watch a loss happen in real time, inside one species, down the length of a dinner table.</p>
+                <p>It has consequences you can smell. One receptor, <em>OR7D4</em>, responds to androstenone, a steroid found in sweat. Depending on the variants you inherited, androstenone can smell like stale urine to one person, like sweet vanilla to another, and like almost nothing to a third. Three people can stand in the same room and report three different rooms.</p>
+                <p>It is tempting to read the graveyard as proof that humans are poor smellers. That belief has a pedigree. Nineteenth-century anatomists argued that our big frontal lobes had been bought at the nose's expense, and the idea lasted a century on remarkably little testing. In 2017 the neuroscientist John McGann went back through the evidence and called it a myth. In one well-known experiment, blindfolded volunteers crawled across a field following a trail of chocolate scent, and most of them managed it. Four hundred receptors used in combination are not a small keyboard. A piano has eighty-eight keys, and nobody calls music limited.</p>
+
+                <h2>The dead who still work</h2>
+
+                <p>Two complications make "dead" a slippery word. The first is that some pseudogenes are not silent. <em>PTENP1</em> is a broken copy of <em>PTEN</em>, a famous tumour suppressor, yet its RNA is still made, and it appears to act as a decoy that soaks up molecules which would otherwise silence its living relative. A ghost with a job.</p>
+                <p>The second is that losing is not always losing. In 1999 Maynard Olson floated the less-is-more hypothesis: that a surprising share of evolutionary change comes from genes being switched off, not new ones switched on. A few million years ago our ancestors lost a gene called <em>CMAH</em>, which makes a sugar that still coats the cells of other apes. Its absence changes which pathogens dock easily and how our immune system reacts to red meat. Whether that was a gain, a trade, or just something that happened is still debated.</p>
+
+                <h2>What the ledger says</h2>
+
+                <p>Evolution gets drawn as addition: a fin becomes a limb, a limb becomes a hand, a hand becomes a keyboard. The genome keeps a second ledger, and a surprising amount of it is written in subtraction. Every dead gene is a small statement about the world our ancestors lived in. Here there was fruit. Here there was something else to see by. Here some molecule was no longer worth the trouble of making. Each one is a bet that the world would keep supplying what the lineage had stopped making for itself.</p>
+                <p>Bets are cheap until the world changes. For sixty million years the bet on vitamin C paid out. Then, quite recently, we invented the long sea voyage, and the only passengers still holding the winning hand were the rats below deck, carrying exactly what we had thrown away.</p>
+                <p>On chromosome 8 the ruin is still there, copied faithfully into every new cell, still nearly legible, waiting for nobody.</p>
+</div>
+
+            <footer class="site-footer">
+                <div>&copy; 2026 M. Saad Khan</div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Theme toggle (OS-aware) -->
+    <script>
+    const toggleBtn = document.querySelector('.toggle-light');
+    const body = document.body;
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+    if (initialDark) { body.classList.add('dark-mode'); toggleBtn.innerHTML = '<span>☀</span> Toggle White'; }
+    toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        toggleBtn.innerHTML = isDark ? '<span>☀</span> Toggle White' : '<span>☾</span> Toggle Dark';
+    });
+    </script>
+
+    <!-- Hamburger -->
+    <script>
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    function toggleSidebar(open) {
+        if (open === undefined) body.classList.toggle('sidebar-open');
+        else if (open) body.classList.add('sidebar-open');
+        else body.classList.remove('sidebar-open');
+    }
+    hamburger.addEventListener('click', (e) => { e.stopPropagation(); toggleSidebar(); });
+    overlay.addEventListener('click', () => toggleSidebar(false));
+    sidebar.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => { if (window.innerWidth <= 768) toggleSidebar(false); });
+    });
+    </script>
+
+    <!-- ── THE LATENT FORM (reading-page variant) ── -->
+    <script>
+    (function () {
+    'use strict';
+    const canvas = document.getElementById('gameCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) { canvas.style.opacity = '0'; return; }
+
+    const CFG = {
+        dendriteParticles: 2200, dustParticles: 240,
+        treeDepth: 6, trunkCount: 3,
+        trunkStart: 0.10, trunkSpacing: 0.18,
+        obsRadiusBase: 0.20, mouseRadius: 165,
+        obsSpeed: 0.000155, memoryDecay: 0.990,
+        centerBias: 0.30, obsAmpX: 0.22, obsAmpY: 0.28,
+        maskStart: 0.40, maskEnd: 0.72,
+    };
+
+    let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, obsRadiusBase = 220;
+    let branches = [], particles = [], dust = [], shockwaves = [];
+    let obsX = 0, obsY = 0, obsR = 200;
+    let lastT = 0, fadeIn = 0;
+
+    function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = (W * DPR) | 0; canvas.height = (H * DPR) | 0;
+        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        CX = W * CFG.centerBias; CY = H * 0.5;
+        obsRadiusBase = Math.min(W, H) * CFG.obsRadiusBase;
+        build();
+    }
+
+    function build() { buildDendrite(); buildParticles(); buildDust(); }
+
+    function buildDendrite() {
+        branches = [];
+        function grow(x, y, angle, length, depth, width, seed) {
+            const steps = Math.max(6, Math.floor(length / 7));
+            const pts = [];
+            for (let i = 0; i <= steps; i++) {
+                const t = i / steps;
+                const a = angle + Math.sin(t * Math.PI * 1.6 + seed) * 0.18;
+                pts.push({ x: x + Math.cos(a) * length * t, y: y + Math.sin(a) * length * t });
+            }
+            branches.push({ pts, width, depth });
+            const end = pts[pts.length - 1];
+            if (depth > 0) {
+                const nChildren = depth > 3 ? 2 : (Math.random() < 0.4 ? 3 : 2);
+                for (let i = 0; i < nChildren; i++) {
+                    const spread = (i - (nChildren - 1) / 2) * (0.5 + Math.random() * 0.2);
+                    const cAngle = angle + spread + (Math.random() - 0.5) * 0.25;
+                    const cLength = length * (0.64 + Math.random() * 0.16);
+                    grow(end.x, end.y, cAngle, cLength, depth - 1, width * 0.72, seed + i * 17);
+                }
+            }
+        }
+        for (let i = 0; i < CFG.trunkCount; i++) {
+            const startX = W * (CFG.trunkStart + i * CFG.trunkSpacing) + (Math.random() - 0.5) * 40;
+            const angle = -Math.PI / 2 + (i - (CFG.trunkCount - 1) / 2) * 0.32 + (Math.random() - 0.5) * 0.18;
+            const length = H * 0.30 + Math.random() * 70;
+            const width = 9 + Math.random() * 3;
+            grow(startX, H + 40, angle, length, CFG.treeDepth, width, i * 100);
+        }
+    }
+
+    function buildParticles() {
+        particles = [];
+        let totalW = 0;
+        for (const b of branches) totalW += b.width * b.width;
+        for (const br of branches) {
+            const weight = (br.width * br.width) / totalW;
+            const count = Math.max(2, Math.floor(weight * CFG.dendriteParticles));
+            for (let i = 0; i < count; i++) {
+                const t = Math.random();
+                const idx = Math.min(br.pts.length - 1, Math.floor(t * br.pts.length));
+                const pt = br.pts[idx];
+                const scatter = br.width * 0.42 + 1.4;
+                const a = Math.random() * Math.PI * 2;
+                const r = Math.sqrt(Math.random()) * scatter;
+                const hx = pt.x + Math.cos(a) * r;
+                const hy = pt.y + Math.sin(a) * r;
+                particles.push({
+                    homeX: hx, homeY: hy,
+                    x: hx + (Math.random() - 0.5) * 55, y: hy + (Math.random() - 0.5) * 55,
+                    vx: 0, vy: 0, seed: Math.random() * 1000,
+                    size: 0.4 + Math.random() * 0.9, memory: 0,
+                });
+            }
+        }
+    }
+
+    function buildDust() {
+        dust = [];
+        for (let i = 0; i < CFG.dustParticles; i++) {
+            dust.push({
+                x: Math.random() * W, y: Math.random() * H,
+                vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.12,
+                size: 0.35 + Math.random() * 0.4,
+            });
+        }
+    }
+
+    const mouse = { x: -9999, y: -9999, active: false };
+    window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; }, { passive: true });
+    window.addEventListener('pointerleave', () => { mouse.active = false; });
+    window.addEventListener('blur', () => { mouse.active = false; });
+    window.addEventListener('pointerdown', (e) => {
+        if (W > 768 && !e.target.closest('a, button')) shockwaves.push({ x: e.clientX, y: e.clientY, radius: 0, age: 0 });
+    });
+
+function palette() {
+    const dark = document.body.classList.contains('dark-mode');
+    return dark
+        ? { base: [128, 122, 112], accent: [255, 138, 92], dustA: 0.06, ringA: 0.15 }
+        : { base: [128, 96, 124], accent: [170, 28, 84], dustA: 0.05, ringA: 0.15 };
+}
+
+    function frame(t) {
+        requestAnimationFrame(frame);
+        if (W <= 768) return;
+        const dt = lastT ? Math.min(t - lastT, 50) : 16;
+        lastT = t;
+        fadeIn = Math.min(1, fadeIn + 0.015);
+
+        const phase = t * CFG.obsSpeed + Math.sin(t * 0.00022) * 2.1;
+        obsX = CX + Math.cos(phase * 1.31) * (W * CFG.obsAmpX);
+        obsY = CY + Math.sin(phase * 1.73) * (H * CFG.obsAmpY);
+        obsR = obsRadiusBase * (1 + Math.sin(t * 0.0005) * 0.12);
+        const obsR2 = obsR * obsR;
+
+        const C = palette();
+        ctx.clearRect(0, 0, W, H);
+
+        const atm = ctx.createRadialGradient(obsX, obsY, 0, obsX, obsY, obsR * 1.35);
+        atm.addColorStop(0, 'rgba(214,76,140,' + (0.055 * fadeIn).toFixed(3) + ')');
+        atm.addColorStop(1, 'rgba(214,76,140,0)');
+        ctx.fillStyle = atm;
+        ctx.fillRect(obsX - obsR * 1.35, obsY - obsR * 1.35, obsR * 2.7, obsR * 2.7);
+
+        ctx.fillStyle = 'rgba(' + C.base[0] + ',' + C.base[1] + ',' + C.base[2] + ',' + (C.dustA * fadeIn).toFixed(3) + ')';
+        for (let i = 0; i < dust.length; i++) {
+            const d = dust[i];
+            d.x += d.vx; d.y += d.vy;
+            if (d.x < 0) d.x = W; else if (d.x > W) d.x = 0;
+            if (d.y < 0) d.y = H; else if (d.y > H) d.y = 0;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+        }
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.radius += 5.5; sw.age += dt;
+            if (sw.age > 1500) shockwaves.splice(i, 1);
+        }
+
+        const mActive = mouse.active;
+        const mx = mouse.x, my = mouse.y;
+        const mouseR2 = CFG.mouseRadius * CFG.mouseRadius;
+        const swCount = shockwaves.length;
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            let coh = 0;
+            const dxA = p.x - obsX, dyA = p.y - obsY;
+            const dA2 = dxA * dxA + dyA * dyA;
+            if (dA2 < obsR2) { const k = 1 - Math.sqrt(dA2) / obsR; coh = k * k; }
+            if (mActive) {
+                const dxM = p.x - mx, dyM = p.y - my;
+                const dM2 = dxM * dxM + dyM * dyM;
+                if (dM2 < mouseR2) { const k = 1 - Math.sqrt(dM2) / CFG.mouseRadius; const v = k * k; if (v > coh) coh = v; }
+            }
+            for (let s = 0; s < swCount; s++) {
+                const sw = shockwaves[s];
+                const dxS = p.x - sw.x, dyS = p.y - sw.y;
+                const dS = Math.sqrt(dxS * dxS + dyS * dyS);
+                const band = Math.abs(dS - sw.radius);
+                if (band < 55) { const k = (1 - band / 55) * (1 - sw.age / 1500); if (k > coh) coh = k; }
+            }
+            p.memory = Math.max(p.memory * CFG.memoryDecay, coh);
+            const phase1 = t * 0.0008 + p.seed;
+            const noiseOffX = Math.sin(phase1) * 42 + Math.cos(phase1 * 1.7) * 20;
+            const noiseOffY = Math.cos(phase1 * 1.3) * 42 + Math.sin(phase1 * 2.1) * 20;
+            const disp = 1 - p.memory;
+            const targetX = p.homeX + noiseOffX * disp;
+            const targetY = p.homeY + noiseOffY * disp;
+            const stiffness = 0.10 + p.memory * 0.10;
+            p.vx = p.vx * 0.85 + (targetX - p.x) * stiffness;
+            p.vy = p.vy * 0.85 + (targetY - p.y) * stiffness;
+            p.x += p.vx; p.y += p.vy;
+            const m = p.memory;
+            const alpha = (0.07 + m * 0.88) * fadeIn;
+            const sz = p.size * (1 + m * 1.4);
+            const cr = (C.base[0] + (C.accent[0] - C.base[0]) * m) | 0;
+            const cg = (C.base[1] + (C.accent[1] - C.base[1]) * m) | 0;
+            const cb = (C.base[2] + (C.accent[2] - C.base[2]) * m) | 0;
+            ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha.toFixed(3) + ')';
+            if (sz < 1.2) ctx.fillRect(p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+            else { ctx.beginPath(); ctx.arc(p.x, p.y, sz, 0, Math.PI * 2); ctx.fill(); }
+        }
+
+        for (let s = 0; s < swCount; s++) {
+            const sw = shockwaves[s];
+            const o = 1 - sw.age / 1500;
+            if (o <= 0) continue;
+            ctx.strokeStyle = 'rgba(214,76,140,' + (0.35 * o * fadeIn).toFixed(3) + ')';
+            ctx.lineWidth = 1.6 * o + 0.3;
+            ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(214,76,140,' + (C.ringA * fadeIn).toFixed(3) + ')';
+        ctx.lineWidth = 0.8; ctx.setLineDash([2, 14]);
+        ctx.beginPath(); ctx.arc(obsX, obsY, obsR, 0, Math.PI * 2); ctx.stroke();
+        if (mActive) {
+            ctx.strokeStyle = 'rgba(214,76,140,' + (C.ringA * 0.55 * fadeIn).toFixed(3) + ')';
+            ctx.lineWidth = 0.7; ctx.setLineDash([2, 12]);
+            ctx.beginPath(); ctx.arc(mx, my, CFG.mouseRadius, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        const startX = W * CFG.maskStart;
+        const endX = W * CFG.maskEnd;
+        const mask = ctx.createLinearGradient(0, 0, endX, 0);
+        mask.addColorStop(0, 'rgba(0,0,0,1)');
+        mask.addColorStop(Math.min(1, startX / endX), 'rgba(0,0,0,1)');
+        mask.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.fillStyle = mask; ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'source-over';
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(frame);
+    })();
+    </script>
+
+</body>
+</html>

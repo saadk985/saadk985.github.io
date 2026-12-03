@@ -803,7 +803,6 @@
             grow(startX, H + 40, angle, length, CFG.treeDepth, width, i * 100);
         }
     }
-
     function buildParticles() {
         particles = [];
         let totalW = 0;
@@ -886,7 +885,6 @@ function palette() {
             if (d.y < 0) d.y = H; else if (d.y > H) d.y = 0;
             ctx.fillRect(d.x, d.y, d.size, d.size);
         }
-
         for (let i = shockwaves.length - 1; i >= 0; i--) {
             const sw = shockwaves[i];
             sw.radius += 5.5; sw.age += dt;
