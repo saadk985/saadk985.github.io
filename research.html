@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Research - M. Saad Khan</title>
+    <meta name="theme-color" content="#d4e6ea">
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="%23aa1c54" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="%23aa1c54"/></svg>'>
     <style>
         :root {
         --text-main: #08303b; --text-muted: #345f6b; --text-light: #4f7f8c;
@@ -13,7 +15,10 @@
         --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         --font-mono: "Menlo", "Consolas", "Courier New", monospace;
         }
-        html { scrollbar-gutter: stable; }
+        /* scrollbars work but stay invisible — everywhere, every engine */
+        * { scrollbar-width: none !important; }
+        *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+        html { -ms-overflow-style: none; }
         body.dark-mode {
             --text-main: #e5e5e5; --text-muted: #a3a3a3; --text-light: #737373;
             --bg-main: #121212; --border-color: #2e2e2e; --accent-bg: #1e1e1e;
@@ -161,6 +166,159 @@
             .sidebar-open .hamburger { right: 1rem !important; top: 2.2rem !important; }
         }
     </style>
+    <style>
+        /* ══════════ SITE THEME LAYER — shared with index ══════════ */
+        :root {
+            --accent-live: #aa1c54;
+            --accent-orange: #aa1c54;
+            --font-term: "SF Mono", "SFMono-Regular", Menlo, Monaco, "Cascadia Mono", Consolas, monospace;
+            --term-bg: rgba(248, 251, 252, 0.74); --term-chrome: rgba(224, 233, 237, 0.60);
+            --term-fg: #1d3a45; --term-cmd: #0b2d38; --term-dim: #647d89;
+            --term-err: #b33045; --term-border: rgba(9, 48, 59, 0.14);
+            --term-sheen: rgba(255, 255, 255, 0.34);
+            --term-shadow: 0 24px 70px rgba(9, 48, 59, 0.28), 0 2px 10px rgba(9, 48, 59, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        }
+        body.dark-mode {
+            --accent-live: #ff8a5c;
+            --accent-orange: #ff8a5c;
+            --term-bg: rgba(18, 12, 8, 0.62); --term-chrome: rgba(32, 23, 14, 0.55);
+            --term-fg: #ffb182; --term-cmd: #ffd9c0; --term-dim: #a35c39;
+            --term-err: #ff5540; --term-border: rgba(255, 138, 92, 0.20);
+            --term-sheen: rgba(255, 255, 255, 0.07);
+            --term-shadow: 0 24px 70px rgba(0, 0, 0, 0.60), 0 2px 10px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 170, 130, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+
+        ::selection { background: var(--accent-orange); color: #fff; }
+        body.dark-mode ::selection { color: #121212; }
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 1px dashed var(--accent-orange); outline-offset: 3px;
+        }
+
+        /* staggered entrance reveals */
+        .js .reveal { opacity: 0; }
+        .js .reveal.in { animation: rise-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        @keyframes rise-in {
+            from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+            to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal { opacity: 1 !important; animation: none !important; }
+            .terminal { transition: none; }
+        }
+
+        /* magnetic nav links */
+        .nav-list a, .more-links a, .toggle-light {
+            transition: color 0.2s ease, transform 0.25s ease;
+            will-change: transform;
+        }
+
+        /* article hover — date and label follow the theme accent (burgundy / orange) */
+        .article-date, .article-tag { transition: color 0.2s ease, border-color 0.2s ease; }
+        .article-item:hover .article-date { color: var(--accent-orange); }
+        .article-item:hover .article-tag { color: var(--accent-orange); border-color: var(--accent-orange); }
+
+        /* page-exit transition */
+        .container { transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease; }
+        html.page-exit .container { opacity: 0; transform: translateY(-10px) scale(0.985); filter: blur(6px); }
+        html.page-exit #gameCanvas { opacity: 0.35; }
+
+        /* circular theme reveal (View Transitions API) */
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+        /* footer terminal trigger */
+        .term-trigger {
+            background: none; border: none; padding: 0;
+            font-family: var(--font-mono); font-size: 0.8rem;
+            color: var(--text-muted); cursor: pointer;
+            letter-spacing: 0.05em; transition: color 0.2s ease;
+        }
+        .term-trigger:hover { color: var(--accent-orange); }
+
+        /* terminal — a mac-native liquid-glass window, themed to the site */
+        .terminal {
+            position: fixed; left: 50%; bottom: 1.4rem;
+            transform: translate(-50%, 18px) scale(0.97);
+            width: min(680px, calc(100vw - 2rem)); z-index: 900;
+            background: var(--term-bg);
+            border: 1px solid var(--term-border); border-radius: 16px;
+            overflow: hidden;
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            backdrop-filter: blur(22px) saturate(1.6);
+            box-shadow: var(--term-shadow);
+            font-family: var(--font-term); font-size: 0.8rem;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.28s cubic-bezier(0.2, 0.9, 0.3, 1),
+                transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1),
+                width 0.28s ease, visibility 0.28s;
+        }
+        .terminal.open { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+        .terminal.win-zoom { width: min(900px, calc(100vw - 2rem)); }
+        .term-head {
+            position: relative; display: flex; align-items: center;
+            height: 38px; padding: 0 12px;
+            background: linear-gradient(180deg, var(--term-sheen), rgba(255, 255, 255, 0) 75%),
+                var(--term-chrome);
+            border-bottom: 1px solid var(--term-border);
+        }
+        .term-lights { display: flex; gap: 8px; }
+        .tl {
+            width: 12px; height: 12px; border-radius: 50%;
+            border: none; padding: 0; cursor: pointer; position: relative;
+            appearance: none; -webkit-appearance: none;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+            transition: filter 0.2s ease;
+        }
+        .tl-red { background: #ff5f57; }
+        .tl-yellow { background: #febc2e; }
+        .tl-green { background: #28c840; }
+        .terminal:not(.win-focus) .tl { filter: grayscale(1); opacity: 0.55; }
+        .tl::after {
+            position: absolute; inset: 0; display: flex;
+            align-items: center; justify-content: center;
+            font: 700 9px/1 var(--font-sans); color: rgba(0, 0, 0, 0.55);
+            opacity: 0; transition: opacity 0.15s ease;
+        }
+        .tl-red::after { content: '×'; }
+        .tl-yellow::after { content: '−'; }
+        .tl-green::after { content: '+'; }
+        .term-lights:hover .tl::after { opacity: 1; }
+        .term-title {
+            position: absolute; left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-sans); font-size: 11px;
+            letter-spacing: 0.02em; color: var(--term-dim);
+            white-space: nowrap; pointer-events: none; user-select: none;
+            transition: opacity 0.2s ease;
+        }
+        .terminal:not(.win-focus) .term-title { opacity: 0.55; }
+        .term-body {
+            padding: 0.7rem 0.9rem 0.4rem;
+            max-height: min(300px, calc(100vh - 190px)); overflow-y: auto;
+            line-height: 1.55; color: var(--term-fg);
+            transition: max-height 0.28s ease;
+        }
+        .terminal.win-zoom .term-body { max-height: calc(100vh - 220px); }
+        .t-line { white-space: pre-wrap; word-break: break-word; }
+        .t-cmd { color: var(--term-cmd); }
+        .t-out { color: var(--term-fg); }
+        .t-acc { color: var(--accent-live); }
+        .t-err { color: var(--term-err); }
+        .term-line {
+            display: flex; gap: 0.55rem; padding: 0.55rem 0.9rem 0.75rem;
+            align-items: baseline; border-top: 1px solid var(--term-border);
+        }
+        .term-prompt { flex-shrink: 0; white-space: nowrap; color: var(--term-fg); }
+        .term-prompt .p-user, .t-cmd .p-user { color: var(--accent-live); }
+        .term-prompt .p-path, .t-cmd .p-path { color: var(--term-fg); }
+        .term-prompt .p-sym, .t-cmd .p-sym { color: var(--term-dim); }
+        .term-line input {
+            flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+            color: var(--term-cmd); font: inherit; caret-color: var(--accent-live);
+        }
+        @media (max-width: 480px) { .term-title { display: none; } }
+    </style>
 </head>
 <body>
 
@@ -211,24 +369,210 @@
                 <p>Currently, I'm working on multiple papers, and one of them is a position paper which is about collectiong evidence on how disciplines going mainstream substantiously affects their progress. My main argument is that for healthcare to witness accerlerated growth, we must make consumer products that should be on par with mainstream technologies. </p>
             </div>
 
-            <footer class="site-footer"><div>&copy; 2026 M. Saad Khan</div></footer>
+            <footer class="site-footer"><div>&copy; 2026 M. Saad Khan</div><button class="term-trigger" id="termTrigger" type="button" title="Open terminal (backtick or Ctrl+K)">&gt;_ terminal</button></footer>
         </main>
     </div>
 
-    <!-- Theme toggle (OS-aware) -->
     <script>
-    const toggleBtn = document.querySelector('.toggle-light');
-    const body = document.body;
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialDark = savedTheme ? savedTheme === 'dark' : prefersDark;
-    if (initialDark) { body.classList.add('dark-mode'); toggleBtn.innerHTML = '<span>☀</span> Toggle White'; }
-    toggleBtn.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        const isDark = body.classList.contains('dark-mode');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        toggleBtn.innerHTML = isDark ? '<span>☀</span> Toggle White' : '<span>☾</span> Toggle Dark';
+    (function () {
+    'use strict';
+    var doc = document.documentElement;
+    doc.classList.add('js');
+    var body = document.body;
+    var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = matchMedia('(pointer: fine)').matches || matchMedia('(hover: hover)').matches;
+
+    /* ── theme: boot from storage, toggle with the index's circular reveal ── */
+    var toggleBtn = document.querySelector('.toggle-light');
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch (err) {}
+    function applyTheme(dark) {
+        body.classList.toggle('dark-mode', dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (err) {}
+        if (toggleBtn) toggleBtn.innerHTML = dark ? '<span>☀</span> Toggle White' : '<span>☾</span> Toggle Dark';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#121212' : '#d4e6ea');
+    }
+    applyTheme(savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+    window.addEventListener('click', function (e) {
+        if (!e.target.closest('.toggle-light')) return;
+        e.preventDefault(); e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        var dark = !body.classList.contains('dark-mode');
+        if (reduceMotion || !document.startViewTransition) { applyTheme(dark); Sound.thump(); return; }
+        var r = toggleBtn.getBoundingClientRect();
+        var x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) * 1.1;
+        var vt = document.startViewTransition(function () { applyTheme(dark); });
+        vt.ready.then(function () {
+            doc.animate(
+                { clipPath: [
+                    'circle(0px at ' + x + 'px ' + y + 'px)',
+                    'circle(' + rad.toFixed(0) + 'px at ' + x + 'px ' + y + 'px)'
+                ] },
+                { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+        }).catch(function () {});
+        Sound.thump();
+    }, true);
+
+    /* ── sonar audio (same generative module as the index, opt-in) ── */
+    function syncSoundBtn() {
+        var b = document.getElementById('soundToggle');
+        if (b) b.innerHTML = '<span>' + (Sound.on ? '◉' : '○') + '</span> sound: ' + (Sound.on ? 'on' : 'off');
+    }
+    var Sound = {
+        ctx: null,
+        on: false,
+        ensure() {
+            if (!this.ctx) {
+                try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) { return; }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        },
+        env(freq, type, dur, vol, slideTo) {
+            if (!this.on || !this.ctx || this.ctx.state !== 'running') return;
+            var t = this.ctx.currentTime;
+            var o = this.ctx.createOscillator();
+            var g = this.ctx.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(freq, t);
+            if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g); g.connect(this.ctx.destination);
+            o.start(t); o.stop(t + dur + 0.02);
+        },
+        ping(f) { f = f || 560; this.env(f, 'sine', 0.55, 0.05, f * 0.55); this.env(f * 2.01, 'sine', 0.3, 0.014, f); },
+        tick() { this.env(1900, 'square', 0.03, 0.012); },
+        blip() { this.env(840, 'triangle', 0.05, 0.02, 620); },
+        thump() { this.env(140, 'sine', 0.22, 0.06, 90); },
+        sink() { this.env(300, 'sine', 0.8, 0.05, 90); },
+        rise() { this.env(392, 'sine', 0.5, 0.04, 660); },
+        toggle() {
+            this.on = !this.on;
+            if (this.on) { this.ensure(); if (this.ctx && this.ctx.state === 'running') this.ping(660); }
+            try { localStorage.setItem('snd', this.on ? '1' : '0'); } catch (err) {}
+            syncSoundBtn();
+            return this.on;
+        }
+    };
+    try { Sound.on = localStorage.getItem('snd') === '1'; } catch (err) {}
+    window.addEventListener('pointerdown', function () { if (Sound.on) Sound.ensure(); }, { passive: true });
+    syncSoundBtn();
+
+    /* ── text scramble engine (decode effect, same as index) ── */
+    var GLYPHS = '!<>-_\\/[]{}—=+*^?#01';
+    function scramble(node, finalText, opts) {
+        opts = opts || {};
+        var frames = opts.frames || 24;
+        var fromRandom = !!opts.fromRandom;
+        if (node.__scrambleRaf) cancelAnimationFrame(node.__scrambleRaf);
+        var isText = node.nodeType === 3;
+        var len = finalText.length;
+        var q = [];
+        for (var i = 0; i < len; i++) {
+            var ch = finalText[i];
+            if (/\s/.test(ch)) { q.push({ f: ch, s: 0, e: 0 }); continue; }
+            var s = Math.floor(Math.random() * frames * 0.45);
+            q.push({ f: ch, s: s, e: s + 6 + Math.floor(Math.random() * frames * 0.6) });
+        }
+        var fr = 0;
+        function step() {
+            var out = '', done = 0;
+            for (var k = 0; k < q.length; k++) {
+                var c = q[k];
+                if (fr >= c.e) { out += c.f; done++; }
+                else if (fr >= c.s) out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
+                else out += fromRandom ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : c.f;
+            }
+            if (isText) node.nodeValue = out; else node.textContent = out;
+            if (done < len) { fr++; node.__scrambleRaf = requestAnimationFrame(step); }
+            else node.__scrambleRaf = null;
+        }
+        step();
+    }
+    function bindScramble(el) {
+        var target = el.querySelector('.ttl');
+        var text;
+        if (target) { text = target.textContent; target = target.firstChild; }
+        else {
+            for (var n of el.childNodes) {
+                if (n.nodeType === 3 && n.textContent.trim()) { target = n; text = n.nodeValue; break; }
+            }
+        }
+        if (!target || !text || !text.trim()) return;
+        el.addEventListener('mouseenter', function () {
+            if (reduceMotion) return;
+            scramble(target, text, { frames: 16 });
+        });
+    }
+    document.querySelectorAll(
+        '.nav-list a, .article-title, .site-title a, .mobile-site-title a, .more-links a'
+    ).forEach(bindScramble);
+    if (!reduceMotion) {
+        document.querySelectorAll('.site-title a, .mobile-site-title a').forEach(function (span) {
+            var txt = span.textContent;
+            if (span.firstChild) scramble(span.firstChild, txt, { frames: 36, fromRandom: true });
+        });
+    }
+
+    /* ── staggered entrance reveals (blur-to-sharp rise) ── */
+    var revealEls = document.querySelectorAll(
+        '.section-label, .article-list, .more-links, .site-footer, .site-title, .nav-list, .divider, .toggle-light, .article-header, .article-nav'
+    );
+    revealEls.forEach(function (el) {
+        el.classList.add('reveal');
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+            el.style.animationDelay = (140 + Array.prototype.indexOf.call(revealEls, el) * 55) + 'ms';
+        }
     });
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+                var en = entries[i];
+                if (en.isIntersecting) {
+                    en.target.classList.add('in');
+                    io.unobserve(en.target);
+                    if (en.target.classList.contains('section-label') && !reduceMotion) {
+                        var node = en.target.firstChild;
+                        if (node && node.nodeType === 3) scramble(node, en.target.textContent, { frames: 20 });
+                    }
+                }
+            }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    /* ── magnetic links ── */
+    if (finePointer && !reduceMotion) {
+        document.querySelectorAll('.nav-list a, .more-links a, .toggle-light').forEach(function (el) {
+            el.addEventListener('mousemove', function (e) {
+                var r = el.getBoundingClientRect();
+                var dx = e.clientX - (r.left + r.width / 2);
+                var dy = e.clientY - (r.top + r.height / 2);
+                el.style.transform = 'translate(' + (dx * 0.16).toFixed(1) + 'px,' + (dy * 0.22).toFixed(1) + 'px)';
+            });
+            el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+        });
+    }
+
+    /* ── shared surface for the terminal ── */
+    window.SITE = {
+        doc: doc,
+        reduceMotion: reduceMotion,
+        finePointer: finePointer,
+        Sound: Sound,
+        toast: function () {},
+        collected: [],
+        applyTheme: applyTheme,
+        hud: null,
+        scramble: scramble
+    };
+    })();
+
     </script>
 
     <!-- Hamburger -->
@@ -483,8 +827,558 @@ function palette() {
 
     window.addEventListener('resize', resize);
     resize();
+    /* expose the reading-page form to the lab layer (terminal hooks) */
+    window.__latent = {
+        revealAll: function () { particles.forEach(function (p) { p.memory = 1; }); },
+        forgetAll: function () { particles.forEach(function (p) { p.memory = 0; }); },
+        pulse: function (x, y) { shockwaves.push({ x: x || CX, y: y || H / 2, radius: 0, age: 0 }); },
+        count: function () { return particles.length; },
+        state: function () { return 'OBSERVING'; }
+    };
     requestAnimationFrame(frame);
     })();
+    </script>
+    <script>
+    (function () {
+    'use strict';
+    const S = window.SITE || {};
+    const doc = S.doc || document.documentElement;
+    const reduceMotion = S.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const Sound = S.Sound || { toggle() { return false; }, on: false, blip() {}, tick() {} };
+    const collected = S.collected || [];
+    const toast = S.toast || function () {};
+    const applyTheme = S.applyTheme || function (dark) { document.body.classList.toggle('dark-mode', dark); };
+
+    /* footer trigger — the same ">_ terminal" affordance as the index */
+    const footer = document.querySelector('.site-footer');
+    if (footer && !document.getElementById('termTrigger')) {
+        const b = document.createElement('button');
+        b.className = 'term-trigger';
+        b.id = 'termTrigger';
+        b.type = 'button';
+        b.title = 'Open terminal (backtick or Ctrl+K)';
+        b.textContent = '>_ terminal';
+        footer.appendChild(b);
+    }
+
+    /* ── hidden terminal ── */
+    const term = document.createElement('div');
+    term.className = 'terminal';
+    term.innerHTML =
+        '<div class="term-head">' +
+            '<div class="term-lights">' +
+                '<button class="tl tl-red" type="button" aria-label="Close terminal"></button>' +
+                '<button class="tl tl-yellow" type="button" aria-label="Close terminal"></button>' +
+                '<button class="tl tl-green" type="button" aria-label="Zoom terminal"></button>' +
+            '</div>' +
+            '<span class="term-title">guest@latent — -zsh — <span class="term-geom">92×24</span></span>' +
+        '</div>' +
+        '<div class="term-body" aria-live="polite"></div>' +
+        '<form class="term-line"><label class="term-prompt" for="termInput">' +
+            '<span class="p-user">guest@latent</span> <span class="p-path">~</span> <span class="p-sym">%</span></label>' +
+        '<input id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal input"></form>';
+    document.body.appendChild(term);
+    const termBody = term.querySelector('.term-body');
+    const termInput = term.querySelector('#termInput');
+    let termOpen = false;
+    function print(text, cls) {
+        const line = document.createElement('div');
+        line.className = 't-line ' + (cls || 't-out');
+        line.textContent = text;
+        termBody.appendChild(line);
+        termBody.scrollTop = termBody.scrollHeight;
+        updateGeom();
+    }
+    const spanCls = (c, t) => {
+        const s = document.createElement('span');
+        s.className = c; s.textContent = t;
+        return s;
+    };
+    /* echoed commands carry the mac zsh prompt: user ~ % */
+    function printEcho(raw) {
+        const line = document.createElement('div');
+        line.className = 't-line t-cmd';
+        line.appendChild(spanCls('p-user', 'guest@latent'));
+        line.appendChild(document.createTextNode(' '));
+        line.appendChild(spanCls('p-path', '~'));
+        line.appendChild(document.createTextNode(' '));
+        line.appendChild(spanCls('p-sym', '%'));
+        line.appendChild(document.createTextNode(' ' + raw));
+        termBody.appendChild(line);
+        termBody.scrollTop = termBody.scrollHeight;
+    }
+    /* the title reports the live geometry of the output pane, like 80×24 */
+    const geomEl = term.querySelector('.term-geom');
+    function updateGeom() {
+        const probe = document.createElement('span');
+        probe.className = 't-out';
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
+        probe.textContent = '0'.repeat(40);
+        termBody.appendChild(probe);
+        const cw = (probe.getBoundingClientRect().width / 40) || 7.2;
+        probe.remove();
+        const lh = parseFloat(getComputedStyle(termBody).lineHeight) || 19;
+        const cols = Math.max(20, Math.floor((termBody.clientWidth - 28.8) / cw));
+        const rows = Math.max(6, Math.round(termBody.clientHeight / lh));
+        geomEl.textContent = cols + '×' + rows;
+    }
+    function setOpen(v) {
+        termOpen = v;
+        term.classList.toggle('open', v);
+        if (v) {
+            if (!termBody.childElementCount) {
+                print('latent shell v2.0', 't-acc');
+                print('type `help`. tab completes. && chains. the latent form watches here too.');
+            }
+            setTimeout(() => termInput.focus(), 80);
+            updateGeom();
+        } else {
+            termInput.blur();
+        }
+    }
+    window.addEventListener('keydown', (e) => {
+        if (e.key === '`') {
+            if (termOpen && document.activeElement === termInput) return; // allow typing a backtick
+            e.preventDefault(); setOpen(!termOpen);
+        } else if (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault(); setOpen(!termOpen);
+        } else if (e.key === 'Escape' && termOpen) {
+            setOpen(false);
+        }
+    });
+    /* traffic lights — close / close / zoom, like the real chrome */
+    term.querySelector('.tl-red').addEventListener('click', () => setOpen(false));
+    term.querySelector('.tl-yellow').addEventListener('click', () => setOpen(false));
+    term.querySelector('.tl-green').addEventListener('click', () => {
+        term.classList.toggle('win-zoom');
+        updateGeom();
+    });
+    /* double-click the titlebar to zoom, like macOS */
+    term.querySelector('.term-head').addEventListener('dblclick', (e) => {
+        if (e.target.closest('.tl')) return;
+        term.classList.toggle('win-zoom');
+        updateGeom();
+    });
+    /* an unfocused window grays its lights, like macOS */
+    document.addEventListener('pointerdown', (e) => {
+        term.classList.toggle('win-focus', term.contains(e.target));
+    }, true);
+    term.addEventListener('focusin', () => term.classList.add('win-focus'));
+    window.addEventListener('resize', updateGeom);
+    const termTrigger = document.getElementById('termTrigger');
+    if (termTrigger) termTrigger.addEventListener('click', () => setOpen(!termOpen));
+
+    /* navigation targets are harvested from this page's own links,
+       so the terminal always speaks this site's URL dialect */
+    const seen = {}; const PAGES = [];
+    document.querySelectorAll('a[href]').forEach((a) => {
+        const h = a.getAttribute('href') || '';
+        if (!h || h === '#' || h.charAt(0) === '/' || h.indexOf('http') === 0 ||
+            h.indexOf('mailto') === 0 || h.slice(-1) === '/') return;
+        if (!seen[h]) { seen[h] = 1; PAGES.push(h); }
+    });
+    const ARTICLES = Array.prototype.map.call(document.querySelectorAll('.article-item'), (el) => ({
+        date: (el.querySelector('.article-date') || { textContent: '' }).textContent.trim(),
+        title: (el.querySelector('.ttl') || el.querySelector('.article-title') || { textContent: '' }).textContent.trim(),
+        tag: (el.querySelector('.article-tag') || { textContent: '' }).textContent.trim(),
+        href: el.querySelector('a') ? el.querySelector('a').getAttribute('href') : ''
+    }));
+    const OPENABLE = PAGES.concat(ARTICLES.map((a) => a.href).filter(Boolean));
+    const COMMANDS = ['help', 'whoami', 'about', 'contact', 'ls', 'articles', 'search', 'open', 'cat',
+        'theme', 'hud', 'observe', 'forget', 'pulse', 'dream', 'wake', 'morph', 'sound', 'top',
+        'glitch', 'matrix', 'neofetch', 'fortune', 'joke', 'cowsay', 'echo', 'history', 'date', 'clear', 'exit'];
+    const BOOT = Date.now();
+    const FORTUNES = [
+        'the observer changes the observed. you knew that already.',
+        'the latent form is always there. you just have to look.',
+        'biology is chemistry with a deadline. cs is biology with a compiler.',
+        'every model is wrong. the trick is knowing which way.',
+        'data has a smell. field biologists know.',
+        'entropy wins eventually. write anyway.',
+        'the street stayed still for 300 million years. you have 40 minutes.',
+        'nature does not peer-review. it replicates.',
+        'coffee is a dependency. do not remove it.',
+        'measure twice, publish once.',
+        'an unobserved website dreams in four shapes.'
+    ];
+    const JOKES = [
+        'a biologist, a computer scientist and a writer walk into a bar. it is the same person.',
+        'why did the dendrite skip the shockwave? it needed space to branch out.',
+        'there are 10 types of visitors: those who read field notes, and those who skim.',
+        'i would tell you a udp joke, but you might not get it.',
+        'my model converged. my writing diverged. balance.',
+        'git commit -m "survived another revision"'
+    ];
+    const hist = []; let hi = -1;
+    termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+            if (hi < hist.length - 1) { hi++; termInput.value = hist[hist.length - 1 - hi]; }
+            e.preventDefault();
+        } else if (e.key === 'ArrowDown') {
+            if (hi > 0) { hi--; termInput.value = hist[hist.length - 1 - hi]; }
+            else { hi = -1; termInput.value = ''; }
+            e.preventDefault();
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const v = termInput.value;
+            if (!v.trim()) return;
+            const parts = v.split(/\s+/);
+            const first = parts[0].toLowerCase();
+            const argCmd = { open: true, cat: true, theme: true, morph: true };
+            let pool, isArg = false;
+            if (parts.length > 1 && argCmd[first]) {
+                isArg = true;
+                pool = first === 'theme' ? ['dark', 'light', 'toggle']
+                    : first === 'morph' ? ['cell', 'helix', 'wave', 'spiral']
+                    : OPENABLE;
+            } else {
+                pool = COMMANDS;
+            }
+            const prefix = (isArg ? parts.slice(1).join(' ') : parts[0]).toLowerCase();
+            const matches = pool.filter((c) => c.indexOf(prefix) === 0);
+            if (matches.length === 1) {
+                termInput.value = isArg ? parts[0] + ' ' + matches[0] : matches[0] + ' ';
+            } else if (matches.length > 1) {
+                print(matches.join('   '), 't-out');
+            }
+        }
+    });
+    term.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = termInput.value.trim();
+        if (!raw) return;
+        printEcho(raw);
+        hist.push(raw); hi = -1;
+        termInput.value = '';
+        Sound.blip();
+        raw.split('&&').forEach((chunk) => { const c = chunk.trim(); if (c) run(c); });
+    });
+    function editDist(a, b) {
+        const m = a.length, n = b.length;
+        const d = [];
+        for (let i = 0; i <= m; i++) { d.push([i]); for (let j = 1; j <= n; j++) d[i][j] = 0; }
+        for (let j = 0; j <= n; j++) d[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+                    d[i - 1][j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+            }
+        }
+        return d[m][n];
+    }
+    function suggest(cmd) {
+        let best = null, bestD = 3;
+        for (const c of COMMANDS) {
+            const v = editDist(cmd, c);
+            if (v < bestD) { bestD = v; best = c; }
+        }
+        return best;
+    }
+    function wrapText(text, width) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+            const next = cur ? cur + ' ' + w : w;
+            if (next.length > width) { if (cur) lines.push(cur); cur = w; }
+            else cur = next;
+        }
+        if (cur) lines.push(cur);
+        return lines.length ? lines : [''];
+    }
+    function cowsay(lines) {
+        const w = Math.max.apply(null, lines.map((l) => l.length));
+        const out = [' ' + '_'.repeat(w + 2)];
+        lines.forEach((l, i) => {
+            const pad = ' '.repeat(w - l.length);
+            let lft = '|', rgt = '|';
+            if (lines.length === 1) { lft = '<'; rgt = '>'; }
+            else if (i === 0) { lft = '/'; rgt = '\\'; }
+            else if (i === lines.length - 1) { lft = '\\'; rgt = '/'; }
+            out.push(lft + ' ' + l + pad + ' ' + rgt);
+        });
+        out.push(' ' + '-'.repeat(w + 2));
+        out.push('        \\   ^__^');
+        out.push('         \\  (oo)\\_______');
+        out.push('            (__)\\       )\\/\\');
+        out.push('                ||----w |');
+        out.push('                ||     ||');
+        return out.join('\n');
+    }
+    function neofetch() {
+        const art = [
+            '      \\      |      /',
+            '        \\    |    /',
+            '          \\  |  /',
+            '            \\|/',
+            '    ------------o------------',
+            '            /|\\',
+            '          /  |  \\',
+            '        /    |    \\',
+            '      /      |      \\'
+        ];
+        const uptime = Math.round((Date.now() - BOOT) / 1000);
+        const dark = document.body.classList.contains('dark-mode');
+        const n = (window.__latent && window.__latent.count) ? window.__latent.count() : 0;
+        const st = (window.__latent && window.__latent.state) ? window.__latent.state() : 'OFFLINE';
+        const info = [
+            'guest@latent',
+            '------------',
+            'kernel:    vanilla-js',
+            'shell:     latent-sh 2.0',
+            'uptime:    ' + uptime + 's',
+            'theme:     ' + (dark ? 'DARK' : 'LIGHT'),
+            'viewport:  ' + window.innerWidth + 'x' + window.innerHeight,
+            'fps:       ' + (window.__fps || 60),
+            'neurons:   ' + n + ' particles',
+            'state:     ' + st,
+            'page:      ' + (document.title.split(' - ')[0] || 'reading')
+        ];
+        const width = Math.max.apply(null, art.map((l) => l.length)) + 6;
+        const rows = Math.max(art.length, info.length);
+        const out = [];
+        for (let i = 0; i < rows; i++) {
+            out.push((art[i] || '').padEnd(width, ' ') + (info[i] || ''));
+        }
+        print(out.join('\n'));
+    }
+    function fakeTop() {
+        const rnd = () => (0.2 + Math.random() * 11.8).toFixed(1);
+        const soundLine = '  sound.dsp      ' + (Sound.on ? String(rnd()).padStart(5) + '%   armed' : '  0.0 %   muted');
+        print('m.processes — 6 tasks\n\n' +
+            '  observerd      ' + rnd() + ' %   measuring\n' +
+            '  dendrite.tree  ' + rnd() + ' %   ' + ((window.__latent && window.__latent.count) ? window.__latent.count() : 2200) + ' nodes\n' +
+            '  dust.wind      ' + rnd() + ' %   drifting\n' +
+            '  typing.daemon  ' + rnd() + ' %   listening\n' +
+            soundLine + '\n' +
+            '  specimen.lab   ' + String(collected.length).padStart(5) + '     cultures', 't-acc');
+    }
+    function run(raw) {
+        const parts = raw.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+        const arg = parts.slice(1).join(' ');
+        switch (cmd) {
+            case 'help':
+                print('available commands:\n\n' +
+                    '  system   help · whoami · about · contact · date · echo · history · clear · exit\n' +
+                    '  site     ls · articles · search <q> · open <page> · theme <mode>\n' +
+                    '  latent   observe · forget · pulse · sound · top · glitch · neofetch\n' +
+                    '           fortune · joke · cowsay\n\n' +
+                    'tab completes · && chains · the full dream lab lives on the index', 't-acc');
+                break;
+            case 'whoami':
+                print('m. saad khan — biology × computer science.\ncurrent status: observing.');
+                break;
+            case 'about':
+                print('thoughts on biology, computer science & obviously on life.\n' +
+                      'this site collects field notes, long reads and research.\n' +
+                      'the background is a latent form — visible only where observed.');
+                break;
+            case 'contact':
+                print('email     msaadkhan985@gmail.com\n' +
+                      'github    github.com/saadk985\n' +
+                      'linkedin  linkedin.com/in/saadk985\n' +
+                      'substack  substack.com/@saadk985', 't-acc');
+                break;
+            case 'ls':
+                print('about/  field_notes/  longreads/  research/\n' +
+                      'read_picks/  rabbit-holes/  tio (book)  resume.pdf');
+                break;
+            case 'articles': {
+                if (!ARTICLES.length) { print('no writings indexed on this page — try the index or a listing.'); break; }
+                print(ARTICLES.map((a) => a.date + '  [' + a.tag + ']  ' + a.title).join('\n'), 't-acc');
+                break;
+            }
+            case 'search': {
+                const q = arg.toLowerCase();
+                if (!q) { print('usage: search <query>', 't-err'); break; }
+                const hits = ARTICLES.filter((a) =>
+                    (a.title + ' ' + a.tag).toLowerCase().indexOf(q) !== -1);
+                if (!hits.length) print('no matches for "' + q + '" on this page.');
+                else print(hits.map((a) => a.date + '  ' + a.title + '\n         → open ' + a.href).join('\n'), 't-acc');
+                break;
+            }
+            case 'open': case 'cat': {
+                let page = arg.toLowerCase();
+                if (OPENABLE.indexOf(page) === -1 && page) {
+                    const up = OPENABLE.filter((h) => h.split('/').pop().toLowerCase() === page);
+                    if (up.length) page = up[0];
+                }
+                if (OPENABLE.indexOf(page) !== -1) {
+                    print((cmd === 'cat' ? 'cat: streaming ' : 'navigating → ') + page, 't-acc');
+                    setTimeout(() => { window.location.href = page; }, 350);
+                } else {
+                    print((cmd === 'cat' ? 'cat: ' : 'open: ') + 'unknown target. try: ' + OPENABLE.join(', '), 't-err');
+                }
+                break;
+            }
+            case 'theme': {
+                const mode = arg.toLowerCase();
+                const dark = document.body.classList.contains('dark-mode');
+                if (mode === 'dark' && !dark) applyTheme(true);
+                else if (mode === 'light' && dark) applyTheme(false);
+                else if (mode === 'toggle' || mode === '') applyTheme(!dark);
+                else if (mode === 'dark' || mode === 'light') print('already in ' + mode + ' mode.');
+                else print('usage: theme [dark|light|toggle]', 't-err');
+                break;
+            }
+            case 'observe':
+                if (window.__latent && window.__latent.revealAll) {
+                    window.__latent.revealAll();
+                    print('measurement performed — the latent form resolves.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'forget':
+                if (window.__latent && window.__latent.forgetAll) {
+                    window.__latent.forgetAll();
+                    print('observation withdrawn — the form returns to noise.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'pulse':
+                if (window.__latent && window.__latent.pulse) {
+                    window.__latent.pulse(window.innerWidth / 3, window.innerHeight / 2);
+                    print('shockwave released.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'dream':
+                print('the reading-page form does not dream — visit the index and stay idle a while.');
+                break;
+            case 'wake':
+                print('nothing to wake here — the reading-page form is always observing.');
+                break;
+            case 'morph':
+                print('morphing needs the index page — its form dreams in cell / helix / wave / spiral.');
+                break;
+            case 'hud':
+                print('the hud lives on the index page.');
+                break;
+            case 'sound': {
+                const on = Sound.toggle();
+                print('sound ' + (on ? 'on — sonar armed.' : 'off.'), 't-acc');
+                break;
+            }
+            case 'top':
+                fakeTop();
+                break;
+            case 'glitch': case 'matrix': {
+                if (reduceMotion) { print('reduced motion — noise suppressed.'); break; }
+                const nodes = Array.prototype.map.call(
+                    document.querySelectorAll('.ttl, .site-title a, .article-h1'), (s) => s.firstChild).filter(Boolean);
+                nodes.forEach((node, i) => {
+                    const orig = node.nodeValue;
+                    const rounds = 3 + Math.floor(Math.random() * 3);
+                    let r = 0;
+                    const iv = setInterval(() => {
+                        r++;
+                        scramblePage(node, orig, { frames: 7 });
+                        if (r >= rounds) clearInterval(iv);
+                    }, 240 + (i % 5) * 90 + Math.random() * 120);
+                });
+                print('injecting noise into the render pipeline…', 't-acc');
+                break;
+            }
+            case 'neofetch':
+                neofetch();
+                break;
+            case 'fortune':
+                print(FORTUNES[Math.floor(Math.random() * FORTUNES.length)], 't-acc');
+                break;
+            case 'joke':
+                print(JOKES[Math.floor(Math.random() * JOKES.length)]);
+                break;
+            case 'cowsay': {
+                const msg = arg || 'moo. observe the latent form.';
+                print(cowsay(wrapText(msg, 34)), 't-acc');
+                break;
+            }
+            case 'echo':
+                print(arg);
+                break;
+            case 'history':
+                if (!hist.length) print('no history yet.');
+                else print(hist.map((h, i) => String(i + 1).padStart(3, ' ') + '  ' + h).join('\n'));
+                break;
+            case 'date':
+                print(new Date().toString());
+                break;
+            case 'clear':
+                termBody.innerHTML = '';
+                break;
+            case 'exit': case 'quit': case 'close':
+                setOpen(false);
+                break;
+            case 'sudo':
+                print('permission denied: observer privileges are already granted.', 't-err');
+                break;
+            case 'rm':
+                print('rm: refused — this portfolio is load-bearing.', 't-err');
+                break;
+            case 'hello': case 'hi':
+                print('hello, observer.');
+                break;
+            case '42':
+                print('the answer, obviously.', 't-acc');
+                break;
+            case 'coffee':
+                print('brewing… ☕');
+                break;
+            default: {
+                const s = suggest(cmd);
+                print('zsh: command not found: ' + cmd + (s ? ' — did you mean `' + s + '`?' : " — try `help`"), 't-err');
+            }
+        }
+    }
+    /* local scramble handle — the core keeps its engine private */
+    function scramblePage(node, finalText, opts) {
+        opts = opts || {};
+        const frames = opts.frames || 24;
+        const GL = '!<>-_\\/[]{}—=+*^?#01';
+        if (node.__scrambleRaf) cancelAnimationFrame(node.__scrambleRaf);
+        const isText = node.nodeType === 3;
+        const len = finalText.length;
+        const q = [];
+        for (let i = 0; i < len; i++) {
+            const ch = finalText[i];
+            if (/\s/.test(ch)) { q.push({ f: ch, s: 0, e: 0 }); continue; }
+            const s = Math.floor(Math.random() * frames * 0.45);
+            q.push({ f: ch, s: s, e: s + 6 + Math.floor(Math.random() * frames * 0.6) });
+        }
+        let fr = 0;
+        function step() {
+            let out = '', done = 0;
+            for (const c of q) {
+                if (fr >= c.e) { out += c.f; done++; }
+                else if (fr >= c.s) out += GL[(Math.random() * GL.length) | 0];
+                else out += c.f;
+            }
+            if (isText) node.nodeValue = out; else node.textContent = out;
+            if (done < len) { fr++; node.__scrambleRaf = requestAnimationFrame(step); }
+            else node.__scrambleRaf = null;
+        }
+        step();
+    }
+
+    /* ── page-exit: the form collapses toward your click (same as index) ── */
+    if (!reduceMotion) {
+        document.addEventListener('click', (e) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const a = e.target.closest('a');
+            if (!a || a.target === '_blank') return;
+            const href = a.getAttribute('href') || '';
+            if (!href || href.charAt(0) === '#' || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) return;
+            doc.classList.add('page-exit');
+            if (window.__latent && window.__latent.pulse) window.__latent.pulse(e.clientX, e.clientY);
+            setTimeout(() => { window.location.href = href; }, 230);
+        });
+    }
+    })();
+
     </script>
 </body>
 </html>
