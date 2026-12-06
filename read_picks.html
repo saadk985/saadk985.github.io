@@ -3,9 +3,66 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Read Picks - M. Saad Khan</title>
+    <title>Read Picks — M. Saad Khan’s Bookshelf</title>
+    <meta name="description" content="M. Saad Khan’s bookshelf: favorites such as Siddhartha, Thinking in Systems and The Brothers Karamazov, plus five books worth reading once.">
+    <meta name="author" content="M. Saad Khan">
+    <link rel="canonical" href="https://saadk.bio/read_picks">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="M. Saad Khan">
+    <meta property="og:title" content="Read Picks — M. Saad Khan’s Bookshelf">
+    <meta property="og:description" content="M. Saad Khan’s bookshelf: favorites such as Siddhartha, Thinking in Systems and The Brothers Karamazov, plus five books worth reading once.">
+    <meta property="og:url" content="https://saadk.bio/read_picks">
+    <meta property="og:image" content="https://saadk.bio/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Read Picks — M. Saad Khan’s Bookshelf">
+    <meta name="twitter:description" content="M. Saad Khan’s bookshelf: favorites such as Siddhartha, Thinking in Systems and The Brothers Karamazov, plus five books worth reading once.">
+    <meta name="twitter:image" content="https://saadk.bio/og-image.png">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://saadk.bio/read_picks#webpage",
+          "url": "https://saadk.bio/read_picks",
+          "name": "Read Picks — M. Saad Khan’s Bookshelf",
+          "description": "M. Saad Khan’s bookshelf: favorites such as Siddhartha, Thinking in Systems and The Brothers Karamazov, plus five books worth reading once.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://saadk.bio/#website"
+          },
+          "author": {
+            "@id": "https://saadk.bio/#person"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://saadk.bio/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Read Picks",
+              "item": "https://saadk.bio/read_picks"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#d4e6ea">
-    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="%23aa1c54" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="%23aa1c54"/></svg>'>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <style>
         :root {
         --text-main: #08303b; --text-muted: #345f6b; --text-light: #4f7f8c;
@@ -117,6 +174,7 @@
             letter-spacing: 0.15em; color: var(--text-light);
             text-transform: uppercase; margin-bottom: 2.5rem;
         }
+        h1.section-label { margin-top: 0; font-weight: 400; }
 
         .hamburger {
             display: none; flex-direction: column; justify-content: space-between;
@@ -334,7 +392,7 @@
     <canvas id="gameCanvas"></canvas>
 
     <div class="container">
-        <nav class="sidebar" id="sidebar">
+        <nav class="sidebar" id="sidebar" aria-label="Main navigation">
             <div class="site-title"><a href="/">M. Saad Khan</a></div>
             <ul class="nav-list">
                 <li><a href="about">About</a></li>
@@ -364,7 +422,7 @@
                     <span></span><span></span><span></span>
                 </button>
             </div>
-            <div class="section-label">Read Picks</div>
+            <h1 class="section-label">Read Picks</h1>
 
             <div class="prose">
                 <p>This section is an inspiration, I got from Nico McCarty's bookshelf. Books are our companion that shapes our thoughts, ideologies, and indirectly our actions as well.</p>
@@ -380,10 +438,10 @@
                 <p>Below, I'm suggesting five books (excluding my favorites), which in my opinion everyone should read once in their life. I'm not going technical either since we will have a lot of ground to discuss these stuffs somewhere else. I don't wanna bomb you with dozens of books either as this in most cases makes the choice more complicated. Book choices are not stand-alone, rather imo, they complement each other.</p>
                 <ul>
                     <li>The Unaccountability Machine by Dan Davies</li>
-                    <li>Fourty Rules of Love by Elif Shafak</li>
+                    <li>Forty Rules of Love by Elif Shafak</li>
                     <li>The Picture of Dorian Gray by Oscar Wilde</li>
                     <li>Ulysses by James Joyce</li>
-                    <li>The Unabridged Journals of Syliva Plath</li>
+                    <li>The Unabridged Journals of Sylvia Plath</li>
                 </ul>
             </div>
 
