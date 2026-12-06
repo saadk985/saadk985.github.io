@@ -3,11 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ten questions about evidence in computational biology. A philosophy of inference without ground truth, written for practitioners.">
-<meta property="og:type" content="book">
-<meta property="og:title" content="The Inferred Organism">
-<meta property="og:description" content="Ten questions about evidence in computational biology.">
-<title>The Inferred Organism</title>
+<title>The Inferred Organism — A Book by M. Saad Khan</title>
+    <meta name="description" content="An open book by M. Saad Khan: ten questions about evidence in computational biology, a philosophy of inference without ground truth, written for practitioners.">
+    <meta name="author" content="M. Saad Khan">
+    <link rel="canonical" href="https://saadk.bio/tio">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="book">
+    <meta property="og:site_name" content="M. Saad Khan">
+    <meta property="og:title" content="The Inferred Organism">
+    <meta property="og:description" content="An open book by M. Saad Khan: ten questions about evidence in computational biology, a philosophy of inference without ground truth, written for practitioners.">
+    <meta property="og:url" content="https://saadk.bio/tio">
+    <meta property="og:image" content="https://saadk.bio/og-tio.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Inferred Organism">
+    <meta name="twitter:description" content="An open book by M. Saad Khan: ten questions about evidence in computational biology, a philosophy of inference without ground truth, written for practitioners.">
+    <meta name="twitter:image" content="https://saadk.bio/og-tio.png">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Book",
+          "@id": "https://saadk.bio/tio#book",
+          "url": "https://saadk.bio/tio",
+          "name": "The Inferred Organism",
+          "alternativeHeadline": "Ten questions about evidence in computational biology",
+          "description": "An open book by M. Saad Khan: ten questions about evidence in computational biology, a philosophy of inference without ground truth, written for practitioners.",
+          "inLanguage": "en",
+          "author": {
+            "@id": "https://saadk.bio/#person"
+          },
+          "creativeWorkStatus": "Draft",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Computational biology"
+            },
+            {
+              "@type": "Thing",
+              "name": "Philosophy of science"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://saadk.bio/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "The Inferred Organism",
+              "item": "https://saadk.bio/tio"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <style>
 :root{--bg:#f4f1ea;--fg:#1d1b17;--mut:#6a6358;--acc:#a8431a;--line:#dcd5c6;--hov:#ebe6da;--dot:#1d1b17;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0c;--fg:#ece7dc;--mut:#a39c90;--acc:#ff8a5c;--line:#2a2722;--hov:#1a1816;--dot:#ece7dc;color-scheme:dark}}
@@ -114,12 +178,12 @@ a.ch:hover,li.hl>.ch{background:var(--hov)}
 
 <main id="contents">
   <p class="thesis">Every output of a pipeline is a shadow of an organism nobody can observe directly. This book is about how we license claims about it.</p>
-  <div id="toc"></div>
+  <div id="toc"><div class="toc-group"><div class="part">Front matter</div><ol class="toc"><li class="ch soon"><span class="num">—</span><span><span class="name">Preface: why this book exists</span></span><span class="tag">forthcoming</span></li></ol></div><div class="toc-group"><div class="part">I · From organism to data</div><ol class="toc"><li class="ch soon"><span class="num">01</span><span><span class="name">What Counts as a Result?</span><span class="claim">A result is a claim plus a check that could have embarrassed it.</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">02</span><span><span class="name">Is Data Ever Raw?</span><span class="claim">Every dataset arrives pre-interpreted by instruments, pipelines and annotations that copied each other.</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">03</span><span><span class="name">What Is a Cell Type?</span><span class="claim">A cluster is evidence about a cell type, never its definition.</span></span><span class="tag">forthcoming</span></li></ol></div><div class="toc-group"><div class="part">II · From data to model</div><ol class="toc"><li class="ch soon"><span class="num">04</span><span><span class="name">Why Are False Models Still Useful?</span><span class="claim">A model’s falsity matters only relative to the question it is asked.</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">05</span><span><span class="name">Prediction or Understanding?</span><span class="claim">Predicting an outcome and explaining it are different achievements, and one can be had without the other.</span></span><span class="tag">forthcoming</span></li></ol></div><div class="toc-group"><div class="part">III · From model to evidence</div><ol class="toc"><li class="ch soon"><span class="num">06</span><span><span class="name">What Does a Benchmark Prove?</span><span class="claim">A benchmark measures agreement with a proxy, not truth.</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">07</span><span><span class="name">Is a Simulation an Experiment?</span><span class="claim">A simulation is an experiment on a model, and becomes evidence about the world only through a bridge you must defend.</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">08</span><span><span class="name">What Counts as Causal Evidence In Silico?</span><span class="claim">Without intervention in the world, in silico causal claims remain hypotheses.</span></span><span class="tag">forthcoming</span></li></ol></div><div class="toc-group"><div class="part">IV · From evidence to claim</div><ol class="toc"><li class="ch soon"><span class="num">09</span><span><span class="name">What Would a Virtual Cell Have to Be?</span><span class="claim">A virtual cell must be defined by the questions it can answer and the ways it can be wrong.</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">10</span><span><span class="name">Whose Biology Do Models Describe?</span><span class="claim">Models describe the populations that were measured, and silence about the others is a claim too.</span></span><span class="tag">forthcoming</span></li></ol></div><div class="toc-group"><div class="part">Back matter</div><ol class="toc"><li class="ch soon"><span class="num">A</span><span><span class="name">Appendix: the Evidence Statement</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">B</span><span><span class="name">Appendix: glossary</span></span><span class="tag">forthcoming</span></li><li class="ch soon"><span class="num">C</span><span><span class="name">Appendix: reading lists by chapter</span></span><span class="tag">forthcoming</span></li></ol></div></div>
   <div class="box legend"><strong>Every chapter has the same anatomy:</strong> a live controversy · the philosophical tools that sharpen it · a small simulation · a Monday-morning rule · open problems.</div>
   <div class="box legend"><strong>An open book:</strong> Challenge a claim, add a case, or propose a counterexample through issue templates. Each chapter reviewed by a philosopher of science and a practitioner, to be named.</div>
 </main>
 
-<div class="foot"><span>License: CC BY 4.0</span></div>
+<div class="foot"><span>By <a href="/">M. Saad Khan</a></span><span>License: CC BY 4.0</span></div>
 </div>
 
 <script>
