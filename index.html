@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Saad Khan — Biology, Computer Science &amp; Writing</title>
+    <meta name="description" content="Personal website of M. Saad Khan: field notes, long reads and research on biology, computer science and life. Read the latest writing.">
+    <meta name="author" content="M. Saad Khan">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#d4e6ea">
+    <link rel="canonical" href="https://saadk.bio/">
+
+    <!-- Open Graph / Twitter: controls how the link looks when shared -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="M. Saad Khan">
+    <meta property="og:title" content="M. Saad Khan — Biology, Computer Science &amp; Writing">
+    <meta property="og:description" content="Field notes, long reads and research on biology, computer science and life.">
+    <meta property="og:url" content="https://saadk.bio/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://saadk.bio/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="M. Saad Khan — Biology, Computer Science &amp; Writing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="M. Saad Khan — Biology, Computer Science &amp; Writing">
+    <meta name="twitter:description" content="Field notes, long reads and research on biology, computer science and life.">
+    <meta name="twitter:image" content="https://saadk.bio/og-image.png">
+
+    <!-- Structured data: tells search engines that this site IS M. Saad Khan, and which profiles are the same person -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@graph": [
+                {
+                      "@type": "WebSite",
+                      "@id": "https://saadk.bio/#website",
+                      "url": "https://saadk.bio/",
+                      "name": "M. Saad Khan",
+                      "alternateName": "Latent Interface Studies",
+                      "inLanguage": "en",
+                      "publisher": {
+                            "@id": "https://saadk.bio/#person"
+                      }
+                },
+                {
+                      "@type": "ProfilePage",
+                      "@id": "https://saadk.bio/#profilepage",
+                      "url": "https://saadk.bio/",
+                      "name": "M. Saad Khan — Biology, Computer Science & Writing",
+                      "isPartOf": {
+                            "@id": "https://saadk.bio/#website"
+                      },
+                      "mainEntity": {
+                            "@id": "https://saadk.bio/#person"
+                      }
+                },
+                {
+                      "@type": "Person",
+                      "@id": "https://saadk.bio/#person",
+                      "name": "M. Saad Khan",
+                      "alternateName": "Saad Khan",
+                      "url": "https://saadk.bio/",
+                      "description": "Writes field notes, long reads and research on biology and computer science.",
+                      "knowsAbout": [
+                            "Biology",
+                            "Computer Science"
+                      ],
+                      "sameAs": [
+                            "https://www.linkedin.com/in/saadk985/",
+                            "https://github.com/saadk985",
+                            "https://substack.com/@saadk985"
+                      ]
+                }
+          ]
+    }
+    </script>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+        :root {
+            --text-main: #08303b; --text-muted: #345f6b; --text-light: #4f7f8c;
+            --bg-main: #d4e6ea; --border-color: #b4cdd3;
+            --accent-orange: #aa1c54; --accent-bg: #c5dce1;
+            --accent-live: #aa1c54;
+            --font-serif: "Georgia", "Times New Roman", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "Menlo", "Consolas", "Courier New", monospace;
+            --font-term: "SF Mono", "SFMono-Regular", Menlo, Monaco, "Cascadia Mono", Consolas, monospace;
+            --term-bg: rgba(248, 251, 252, 0.74); --term-chrome: rgba(224, 233, 237, 0.60);
+            --term-fg: #1d3a45; --term-cmd: #0b2d38; --term-dim: #647d89;
+            --term-err: #b33045; --term-border: rgba(9, 48, 59, 0.14);
+            --term-sheen: rgba(255, 255, 255, 0.34);
+            --term-shadow: 0 24px 70px rgba(9, 48, 59, 0.28), 0 2px 10px rgba(9, 48, 59, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        }
+        /* scrollbars work but stay invisible — everywhere, every engine */
+        * { scrollbar-width: none !important; }
+        *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+        html { -ms-overflow-style: none; }
+        body.dark-mode {
+            --text-main: #e5e5e5; --text-muted: #a3a3a3; --text-light: #737373;
+            --bg-main: #121212; --border-color: #2e2e2e; --accent-bg: #1e1e1e;
+            --accent-live: #ff8a5c; --accent-orange: #ff8a5c;
+            --term-bg: rgba(18, 12, 8, 0.62); --term-chrome: rgba(32, 23, 14, 0.55);
+            --term-fg: #ffb182; --term-cmd: #ffd9c0; --term-dim: #a35c39;
+            --term-err: #ff5540; --term-border: rgba(255, 138, 92, 0.20);
+            --term-sheen: rgba(255, 255, 255, 0.07);
+            --term-shadow: 0 24px 70px rgba(0, 0, 0, 0.60), 0 2px 10px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 170, 130, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+        body {
+            margin: 0; padding: 0; font-family: var(--font-serif);
+            background-color: var(--bg-main); color: var(--text-main);
+            line-height: 1.6; -webkit-font-smoothing: antialiased;
+            position: relative; z-index: 1; overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        a { color: inherit; text-decoration: none; }
+        /* SEO/a11y: real <h1> for crawlers & screen readers; the animated hero text stays as-is visually */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+        /* section label is now a real <h2>: neutralise default heading margins/weight so the look is unchanged */
+        h2.section-label { margin-top: 0; font-weight: 400; }
+        .nav-list li.has-tag { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .nav-tag {
+            display: inline-block; margin-left: 6px; font-family: var(--font-mono);
+            font-size: 0.7rem; color: var(--text-light);
+            border: 1px solid var(--border-color); padding: 0.1rem 0.4rem;
+            border-radius: 2px; line-height: 1.4;
+        }
+        .nav-list li.has-tag a { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+
+        #gameCanvas {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0; pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+        @media (max-width: 768px) { #gameCanvas { display: none; } }
+
+        .container {
+            display: flex; max-width: 900px;
+            margin: 3.5rem auto 4.5rem auto; padding: 0 2rem;
+            gap: 4rem; position: relative; z-index: 1;
+        }
+        .sidebar {
+            width: 180px; flex-shrink: 0; position: sticky;
+            top: 2rem; align-self: flex-start;
+            max-height: calc(100vh - 4rem); overflow-y: auto;
+        }
+        .site-title { font-size: 1.05rem; margin-bottom: 2rem; color: var(--text-muted); }
+        .nav-list { list-style: none; padding: 0; margin: 0 0 0.5rem 0; }
+        .nav-list li { margin-bottom: 0.3rem; }
+        .nav-list a {
+            color: var(--text-muted); font-size: 0.95rem;
+            transition: color 0.2s; display: inline-block;
+            padding: 0.16rem 0; line-height: 1.4;
+        }
+        .nav-list a:hover { color: var(--text-main); }
+        .nav-icon { font-size: 0.8em; margin-left: 3px; }
+        .divider { border: none; border-top: 1px solid var(--border-color); margin: 2rem 0; }
+        .toggle-light {
+            display: flex; align-items: center; gap: 0.5rem;
+            color: var(--text-muted); font-size: 0.95rem; cursor: pointer;
+            background: none; border: none; padding: 0.5rem 0;
+            font-family: inherit; margin-top: 1.5rem;
+            position: relative; z-index: 2;
+        }
+        .toggle-sound {
+            display: flex; align-items: center; gap: 0.5rem;
+            color: var(--text-muted); font-size: 0.95rem; cursor: pointer;
+            background: none; border: none; padding: 0.5rem 0;
+            font-family: inherit; margin-top: 0; position: relative; z-index: 2;
+        }
+        .toggle-sound span { color: var(--accent-live); }
+        .main-content { flex-grow: 1; max-width: 650px; }
+        .mobile-site-title { display: none; }
+        .bio { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 4.5rem; }
+        .bio a { text-decoration: underline; text-underline-offset: 3px; color: var(--text-muted); }
+        .section-label {
+            font-family: var(--font-mono); font-size: 0.75rem;
+            letter-spacing: 0.15em; color: var(--text-light);
+            text-transform: uppercase; margin-bottom: 2rem;
+        }
+        .article-list { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+        .article-item { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+        .article-date {
+            font-family: var(--font-mono); font-size: 0.85rem;
+            color: var(--text-muted); width: 85px; flex-shrink: 0;
+        }
+        .article-title { font-size: 1.05rem; color: var(--text-main); flex-grow: 1; }
+        .article-tag {
+            font-family: var(--font-mono); font-size: 0.75rem;
+            color: var(--text-light); border: 1px solid var(--border-color);
+            padding: 0.15rem 0.4rem; border-radius: 2px;
+        }
+        .more-links { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+        .more-links a {
+            color: var(--text-main); text-decoration: underline;
+            text-underline-offset: 4px; font-size: 1.05rem; padding: 0.2rem 0;
+        }
+        .site-footer {
+            margin-top: 4.5rem; padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex; justify-content: space-between;
+            font-size: 0.85rem; color: var(--text-muted);
+            flex-wrap: wrap; gap: 1rem;
+        }
+
+        .hamburger {
+            display: none; flex-direction: column; justify-content: space-between;
+            width: 28px; height: 20px; background: transparent; border: none;
+            cursor: pointer; padding: 0; position: fixed; z-index: 100;
+        }
+        .hamburger span {
+            display: block; height: 2px; width: 100%; background: var(--text-main);
+            border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+            transform-origin: center;
+        }
+        .sidebar-open .hamburger span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .sidebar-open .hamburger span:nth-child(2) { opacity: 0; }
+        .sidebar-open .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        .sidebar-overlay {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh; background: rgba(0,0,0,0.4);
+            z-index: 49; opacity: 0; transition: opacity 0.3s ease;
+        }
+        .sidebar-overlay.active { display: block; opacity: 1; }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; gap: 2rem; margin: 2rem auto; padding: 0 1.5rem; }
+            .sidebar .site-title { display: none; }
+            .mobile-site-title {
+                display: block; text-align: center; font-size: 1.2rem;
+                margin-bottom: 1.5rem; padding-right: 3.5rem; padding-left: 1rem;
+            }
+            .mobile-site-title a { color: var(--text-muted); }
+            .sidebar {
+                position: fixed; top: 0; left: 0; width: 250px; height: 100vh;
+                background: var(--bg-main); padding: 2rem 1.5rem;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                z-index: 50; overflow-y: auto;
+                border-right: 1px solid var(--border-color);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar-open .sidebar { transform: translateX(0); }
+            .hamburger { display: flex; right: 1.5rem; top: 2.6rem; }
+            .sidebar-open .hamburger { right: 1.5rem !important; top: 2.6rem !important; }
+            .more-links { display: none; }
+            .article-tag { display: none; }
+            .site-footer { justify-content: flex-start; }
+            .main-content { max-width: 100%; padding-top: 0.5rem; }
+            .article-item { flex-wrap: wrap; gap: 0.5rem; }
+            .article-title { width: 100%; order: 3; font-size: 1rem; }
+            .article-date { width: 70px; font-size: 0.8rem; }
+            .bio { font-size: 1.05rem; margin-bottom: 3rem; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .mobile-site-title { font-size: 1.05rem; padding-right: 3rem; padding-left: 0.5rem; }
+            .nav-list a { font-size: 0.9rem; }
+            .toggle-light, .toggle-sound { font-size: 0.9rem; }
+            .bio { font-size: 0.95rem; }
+            .article-title { font-size: 0.95rem; }
+            .article-date { width: 60px; font-size: 0.75rem; }
+            .site-footer { font-size: 0.75rem; flex-direction: column; align-items: flex-start; text-align: left; }
+            .hamburger { right: 1rem; top: 2.2rem; }
+            .sidebar-open .hamburger { right: 1rem !important; top: 2.2rem !important; }
+        }
+
+        /* ══════════════════════ ENHANCEMENT LAYER ══════════════════════ */
+        ::selection { background: var(--accent-orange); color: #fff; }
+        body.dark-mode ::selection { color: #121212; }
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 1px dashed var(--accent-orange); outline-offset: 3px;
+        }
+
+        /* staggered entrance reveals */
+        .js .reveal { opacity: 0; }
+        .js .reveal.in { animation: rise-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        @keyframes rise-in {
+            from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+            to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+        }
+        /* while the boot overlay is up, holds reveals until calibration finishes */
+        html.booting .reveal { opacity: 0 !important; animation: none !important; }
+
+        /* article hover — underline "plots" itself in, no layout shift */
+        .article-date, .article-tag { transition: color 0.2s ease, border-color 0.2s ease; }
+        .article-title .ttl {
+            padding-bottom: 2px;
+            background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+            transition: background-size 0.3s ease;
+        }
+        .article-item:hover .ttl { background-size: 100% 1px; }
+        .article-item:hover .article-date { color: var(--accent-orange); }
+        .article-item:hover .article-tag { color: var(--accent-orange); border-color: var(--accent-orange); }
+
+        /* magnetic nav links */
+        .nav-list a, .more-links a, .toggle-light, .toggle-sound {
+            transition: color 0.2s ease, transform 0.25s ease;
+            will-change: transform;
+        }
+
+        /* typing caret */
+        .type-caret {
+            display: inline-block; width: 0.55em; height: 1.05em;
+            margin-left: 3px; background: var(--accent-orange);
+            vertical-align: text-bottom;
+            animation: caret-blink 1.05s steps(1) infinite;
+        }
+        body.dark-mode .type-caret { background: #ff9d6b; }
+        @keyframes caret-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+        /* custom observer cursor */
+        html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+        html.has-custom-cursor input, html.has-custom-cursor textarea { cursor: text !important; }
+        #cursorDot, #cursorRing {
+            position: fixed; top: 0; left: 0; border-radius: 50%;
+            pointer-events: none; z-index: 9999; opacity: 0;
+            will-change: transform; transition: opacity 0.25s ease;
+        }
+        #cursorDot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--accent-orange); }
+        body.dark-mode #cursorDot { background: #ff9d6b; }
+        #cursorRing { width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid rgba(170, 28, 84, 0.5); }
+        body.dark-mode #cursorRing { border-color: rgba(255, 157, 107, 0.45); }
+
+        /* HUD status readout */
+        .hud {
+            position: fixed; right: 1.1rem; bottom: 0.9rem; z-index: 40;
+            display: flex; align-items: center; gap: 0.5rem;
+            font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+            color: var(--text-light); opacity: 0.6; transition: opacity 0.3s ease;
+            pointer-events: none; user-select: none;
+        }
+        .hud:hover { opacity: 1; }
+        .hud-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent-orange);
+            animation: hud-pulse 2s ease-in-out infinite;
+        }
+        body.dark-mode .hud-dot { background: #ff9d6b; }
+        .hud-sep { opacity: 0.4; }
+        #hudState { color: var(--accent-live); }
+        @keyframes hud-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* ══════════════════════ LATENT INTERFACE STUDIES ══════════════════════ */
+        .terminal {
+            --term-glow: rgba(170, 28, 84, 0.16);
+            position: fixed; z-index: 900; left: 50%; bottom: 4.5rem;
+            width: min(760px, calc(100vw - 3rem));
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transform: translate(-50%, 22px) scale(0.985);
+            color: var(--text-main); font: 0.8rem/1.65 var(--font-term);
+            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.2,.8,.2,1), visibility 0.35s;
+        }
+        .terminal.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+        .terminal::before {
+            content: ''; position: absolute; z-index: -1; pointer-events: none;
+            inset: -100px -130px -55px;
+            background: radial-gradient(ellipse at 50% 72%, var(--term-glow), transparent 67%);
+            filter: blur(22px); opacity: .9;
+        }
+        .term-head {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 1.25rem; margin-bottom: 1.1rem;
+        }
+        .term-context { min-width: 125px; }
+        .term-kicker { display: block; color: var(--text-light); font: 9px/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
+        .term-caption { color: var(--accent-live); font: 10px/1.5 var(--font-mono); letter-spacing: .09em; margin-top: 4px; text-transform: uppercase; }
+        .term-tools { display: flex; align-items: center; justify-content: flex-end; gap: .85rem; flex-wrap: wrap; }
+        .term-switcher { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
+        .term-switcher button, .term-close {
+            appearance: none; border: 0; background: none; padding: 3px 0;
+            color: var(--text-light); cursor: pointer; font: 9px/1.5 var(--font-mono);
+            letter-spacing: .07em; transition: color .2s ease, opacity .2s ease;
+        }
+        .term-switcher button:hover, .term-switcher button[aria-pressed="true"] { color: var(--accent-live); }
+        .term-switcher button[aria-pressed="true"] { box-shadow: 0 1px 0 var(--accent-live); }
+        .term-close { color: var(--text-muted); font-size: 15px; line-height: 1; padding: 0 2px; }
+        .term-close:hover { color: var(--accent-live); }
+        .term-body {
+            position: relative; padding: .25rem 0 .8rem;
+            max-height: min(290px, calc(100vh - 240px)); overflow-y: auto;
+            line-height: 1.65; color: var(--text-muted); scrollbar-width: none;
+        }
+        .term-body::-webkit-scrollbar { display: none; }
+        .t-line { white-space: pre-wrap; word-break: break-word; }
+        .t-cmd { color: var(--text-main); }
+        .t-out { color: var(--text-muted); }
+        .t-acc { color: var(--accent-live); }
+        .t-err { color: var(--term-err); }
+        .term-line {
+            display: flex; align-items: baseline; gap: .75rem;
+            padding: .45rem 0 .15rem; min-width: 0;
+        }
+        .term-prompt { flex-shrink: 0; display: inline-flex; align-items: baseline; gap: .42rem; white-space: nowrap; color: var(--text-main); }
+        .prompt-glyph { color: var(--accent-live); display: inline-block; }
+        .term-prompt .p-user, .t-cmd .p-user { color: var(--accent-live); }
+        .term-prompt .p-path, .t-cmd .p-path { color: var(--text-muted); }
+        .term-prompt .p-sym, .t-cmd .p-sym { color: var(--text-light); }
+        .term-line input {
+            flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+            color: var(--text-main); font: inherit; caret-color: var(--accent-live); padding: 0;
+        }
+        .term-line input::placeholder { color: var(--text-light); opacity: .7; }
+
+        /* 01 — OBSERVATORY: a weightless instrument emerging from the field */
+        .terminal.mode-observatory { bottom: 5.25rem; }
+        .mode-observatory .term-head { align-items: flex-start; }
+        .mode-observatory .term-body { text-shadow: 0 1px 12px var(--bg-main); }
+        .mode-observatory .prompt-glyph { font-size: 1rem; text-shadow: 0 0 12px var(--accent-live); }
+        .mode-observatory .term-line { border-top: 1px solid color-mix(in srgb, var(--accent-live) 20%, transparent); margin-top: .25rem; }
+        .mode-observatory .term-line input { text-shadow: 0 1px 10px var(--bg-main); }
+
+        /* 02 — LIVING CONSOLE: output grows along a quiet branching trace */
+        .terminal.mode-living {
+            left: max(4vw, 1.5rem); bottom: 4.5rem; width: min(730px, calc(100vw - 3rem));
+            transform: translateY(22px) scale(.985);
+            --term-glow: rgba(170, 28, 84, 0.12);
+        }
+        .terminal.mode-living.open { transform: translateY(0) scale(1); }
+        .mode-living::before { inset: -80px -80px -45px -100px; background: radial-gradient(ellipse at 12% 75%, var(--term-glow), transparent 68%); }
+        .mode-living .term-head { padding-left: 31px; }
+        .mode-living .term-body {
+            padding: .2rem 0 .8rem 31px;
+            background-image: linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--accent-live) 25%, transparent) 12px, color-mix(in srgb, var(--accent-live) 25%, transparent) calc(100% - 12px), transparent 100%),
+                radial-gradient(circle, var(--accent-live) 0 2px, transparent 2.5px);
+            background-size: 1px calc(100% - 24px), 7px 7px;
+            background-position: 8px 12px, 5px 9px; background-repeat: no-repeat;
+        }
+        .mode-living .term-body::before, .mode-living .term-body::after {
+            content: ''; position: absolute; left: 8px; width: 16px; height: 1px;
+            background: color-mix(in srgb, var(--accent-live) 28%, transparent);
+        }
+        .mode-living .term-body::before { top: 34%; transform: rotate(25deg); transform-origin: left; }
+        .mode-living .term-body::after { top: 68%; transform: rotate(-25deg); transform-origin: left; }
+        .mode-living .term-line { margin-left: 31px; position: relative; }
+        .mode-living .term-line::before { content: '↳'; color: var(--accent-live); position: absolute; left: -23px; }
+        .mode-living .prompt-glyph { font-size: .95rem; }
+
+        /* 03 — INVISIBLE LAYER: text only, almost no interface at all */
+        .terminal.mode-invisible {
+            bottom: 8vh; width: min(680px, calc(100vw - 3rem));
+            --term-glow: rgba(170, 28, 84, 0.035);
+        }
+        .mode-invisible::before { inset: -55px -65px; filter: blur(38px); opacity: .65; }
+        .mode-invisible .term-head { opacity: .68; margin-bottom: .65rem; }
+        .mode-invisible .term-kicker { letter-spacing: .15em; }
+        .mode-invisible .term-body { max-height: min(250px, 38vh); padding: .1rem 0 .5rem; text-shadow: 0 1px 8px var(--bg-main); }
+        .mode-invisible .term-caption { display: none; }
+        .mode-invisible .term-line { margin-top: .15rem; padding-top: .35rem; }
+        .mode-invisible .prompt-glyph { font-size: .9rem; }
+        .mode-invisible .term-switcher { opacity: .65; }
+        .mode-invisible .term-switcher button:hover, .mode-invisible .term-switcher button[aria-pressed="true"] { opacity: 1; }
+
+        /* A tiny aperture replaces the generic terminal link in the footer */
+        .term-trigger {
+            display: inline-flex; align-items: center; gap: .65rem; text-align: left;
+            padding: .15rem 0; border: 0; background: none; cursor: pointer;
+            color: var(--text-muted); font-family: var(--font-mono); transition: color .25s ease;
+        }
+        .term-trigger:hover { color: var(--accent-live); }
+        .trigger-aperture { display: inline-flex; width: 27px; height: 27px; align-items: center; justify-content: center; flex: 0 0 auto; }
+        .trigger-aperture svg { width: 27px; height: 27px; overflow: visible; }
+        .trigger-orbit { transform-origin: 24px 24px; animation: aperture-orbit 18s linear infinite; }
+        .trigger-core { transform-origin: 24px 24px; animation: aperture-pulse 2.8s ease-in-out infinite; }
+        @keyframes aperture-orbit { to { transform: rotate(360deg); } }
+        @keyframes aperture-pulse { 0%,100% { transform: scale(.82); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+        .trigger-copy { display: flex; flex-direction: column; gap: 1px; }
+        .trigger-title { font-size: .68rem; letter-spacing: .11em; line-height: 1.2; }
+        .trigger-sub { font: 9px/1.3 var(--font-sans); color: var(--text-light); letter-spacing: .01em; }
+        .trigger-key { font-size: 9px; margin-left: .35rem; opacity: .6; }
+
+        @media (max-width: 700px) {
+            .terminal, .terminal.mode-living { left: 50%; bottom: 5.25rem; width: calc(100vw - 2.25rem); transform: translate(-50%, 18px); }
+            .terminal.open, .terminal.mode-living.open { transform: translate(-50%, 0); }
+            .term-head { flex-direction: column; gap: .6rem; }
+            .term-context { display: flex; align-items: baseline; gap: .6rem; }
+            .term-caption { margin-top: 0; }
+            .term-tools { width: 100%; justify-content: space-between; gap: .45rem; }
+            .term-switcher { gap: .65rem; }
+            .term-switcher button { font-size: 8px; }
+            .term-body { max-height: min(260px, calc(100vh - 270px)); }
+            .mode-living .term-head { padding-left: 0; }
+            .mode-living .term-body { padding-left: 26px; }
+            .mode-living .term-line { margin-left: 26px; }
+            .mode-invisible { bottom: 6vh !important; }
+        }
+        @media (max-width: 420px) {
+            .term-switcher { gap: .48rem; }
+            .term-switcher button { letter-spacing: .02em; font-size: 7.5px; }
+            .term-kicker { font-size: 8px; }
+            .term-trigger { gap: .45rem; }
+            .trigger-sub { display: none; }
+            .trigger-aperture, .trigger-aperture svg { width: 24px; height: 24px; }
+        }
+
+        /* page-exit transition */
+        .container { transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease; }
+        html.page-exit .container { opacity: 0; transform: translateY(-10px) scale(0.985); filter: blur(6px); }
+        html.page-exit #gameCanvas { opacity: 0.35; }
+
+        /* circular theme reveal (View Transitions API) */
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+        /* ══════════════════════ V2 — THE OBSERVATORY ══════════════════════ */
+
+        /* specimen toast (text selection collector) */
+        .toast {
+            position: fixed; left: 1.1rem; bottom: 2.7rem; z-index: 930;
+            font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+            color: var(--text-muted); opacity: 0; transform: translateY(6px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none; user-select: none;
+        }
+        .toast.on { opacity: 1; transform: none; }
+        .toast b { color: var(--accent-live); font-weight: normal; }
+
+        /* boot calibration overlay */
+        .boot {
+            position: fixed; inset: 0; z-index: 9500;
+            background: var(--bg-main);
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease;
+            font-family: var(--font-mono);
+        }
+        .boot.done { opacity: 0; visibility: hidden; }
+        .boot-inner { width: min(340px, 80vw); font-size: 11px; color: var(--text-muted); letter-spacing: 0.05em; }
+        .boot-line { opacity: 0; margin-bottom: 6px; transition: opacity 0.25s ease; }
+        .boot-line.on { opacity: 1; }
+        .boot-line span { color: var(--accent-live); }
+        .boot-bar { height: 1px; background: var(--border-color); margin-top: 12px; position: relative; overflow: hidden; }
+        .boot-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent-live); transition: width 0.3s ease; }
+        @media (max-width: 768px) { .boot { display: none !important; } }
+
+        @media (max-width: 768px) { .hud { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal { opacity: 1 !important; animation: none !important; }
+            .type-caret { animation: none; }
+            .hud-dot { animation: none; }
+            html.page-exit .container { transition: none; }
+            html.page-exit #gameCanvas { opacity: 1; }
+            .terminal { transition: none; transform: translate(-50%, 0) !important; }
+            .trigger-orbit, .trigger-core { animation: none !important; }
+            .boot { display: none !important; }
+            .toast { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- theme pre-paint: apply saved/OS theme before anything renders (no dark flash) -->
+    <script>
+    (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) { /* private mode */ }
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.body.classList.add('dark-mode');
+    })();
+    </script>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="container">
+        <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="site-title"><a href="/"><span class="ttl">M. Saad Khan</span></a></div>
+            <ul class="nav-list">
+                <li><a href="about">About</a></li>
+                <li><a href="field_notes">Field Notes</a></li>
+                <li><a href="longreads">Long Reads</a></li>
+                <li><a href="research">Research</a></li>
+                <li><a href="read_picks">Read Picks</a></li>
+                <li><a href="rabbit-holes">Rabbit Holes</a></li>
+                <li class="has-tag"><a href="#"><span>Consultancy </span><span class="nav-tag">soon</span></a></li>
+                <li class="has-tag"><a href="tio"><span>Book <span class="nav-icon">↗</span></span></a></li>
+                <li class="has-tag"><a href="#"><span>Course <span class="nav-icon">↗</span></span><span class="nav-tag">soon</span></a></li>
+            </ul>
+            <hr class="divider">
+            <ul class="nav-list">
+                <li><a href="https://www.linkedin.com/in/saadk985/" rel="me">LinkedIn <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://substack.com/@saadk985" rel="me">Substack <span class="nav-icon">↗</span></a></li>
+                <li><a href="mailto:msaadkhan985@gmail.com">Email <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://github.com/saadk985" rel="me">GitHub <span class="nav-icon">↗</span></a></li>
+            </ul>
+            <button class="toggle-light"><span>☾</span> Toggle Dark</button>
+            <button class="toggle-sound" id="soundToggle" type="button"><span>○</span> sound: off</button>
+        </nav>
+
+        <main class="main-content">
+            <h1 class="sr-only">M. Saad Khan — field notes, long reads and research on biology &amp; computer science</h1>
+            <div class="mobile-site-title"><a href="/"><span class="ttl">M. Saad Khan</span></a></div>
+            <div class="bio">Thoughts on Biology, Computer Science &amp; obviously on life.</div>
+            <h2 class="section-label">Recent Writings</h2>
+
+            <div class="article-list">
+                <div class="article-item">
+                    <time class="article-date" datetime="2026-12-03">2026.12.03</time>
+                    <a href="field-notes/cemetery" class="article-title"><span class="ttl">The Cemetery That Never Was</span></a>
+                    <div class="article-tag">Field Notes</div>
+                </div>
+            </div>
+
+            <div class="article-list">
+                <div class="article-item">
+                    <time class="article-date" datetime="2026-11-12">2026.11.12</time>
+                    <a href="field-notes/street" class="article-title"><span class="ttl">The Street That Stayed Still for 300 Million Years</span></a>
+                    <div class="article-tag">Field Notes</div>
+                </div>
+            </div>
+
+            <div class="article-list">
+                <div class="article-item">
+                    <time class="article-date" datetime="2026-10-15">2026.10.15</time>
+                    <a href="longreads/ownership" class="article-title"><span class="ttl">Who Owns a Discovery About You?</span></a>
+                    <div class="article-tag">Longreads</div>
+                </div>
+            </div>
+            <div class="article-list">
+                <div class="article-item">
+                    <time class="article-date" datetime="2026-09-29">2026.09.29</time>
+                    <a href="field-notes/Gen-AI" class="article-title"><span class="ttl">Gen AI &amp; Expressivity Crisis</span></a>
+                    <div class="article-tag">Field Notes</div>
+                </div>
+            </div>
+            <div class="article-list">
+                <div class="article-item">
+                    <time class="article-date" datetime="2026-09-12">2026.09.12</time>
+                    <a href="field-notes/Photographic-Education" class="article-title"><span class="ttl">Photographic Education &amp; The Way Out</span></a>
+                    <div class="article-tag">Field Notes</div>
+                </div>
+            </div>
+
+            <div class="more-links"><a href="resume.pdf">Resume &rarr;</a></div>
+
+            <footer class="site-footer"><div>&copy; 2026 M. Saad Khan</div><button class="term-trigger" id="termTrigger" type="button" title="Enter the field (backtick or Ctrl+K)" aria-label="Enter the field">
+                <span class="trigger-aperture" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/><g class="trigger-orbit"><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(-38 24 24)" stroke="currentColor" stroke-width="1"/><circle cx="5.7" cy="11.2" r="1.8" fill="currentColor"/></g><g class="trigger-core"><circle cx="24" cy="24" r="5" fill="var(--accent-live)"/><circle cx="24" cy="24" r="2" fill="var(--bg-main)"/></g></svg></span>
+                <span class="trigger-copy"><span class="trigger-title">ENTER THE FIELD</span><span class="trigger-sub">Explore the latent system</span></span><span class="trigger-key">`</span>
+            </button></footer>
+        </main>
+    </div>
+
+    <!-- Hamburger -->
+    <script>
+    const hamburger = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    function toggleSidebar(open) {
+        if (open === undefined) body.classList.toggle('sidebar-open');
+        else if (open) body.classList.add('sidebar-open');
+        else body.classList.remove('sidebar-open');
+    }
+    hamburger.addEventListener('click', (e) => { e.stopPropagation(); toggleSidebar(); });
+    overlay.addEventListener('click', () => toggleSidebar(false));
+    sidebar.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => { if (window.innerWidth <= 768) toggleSidebar(false); });
+    });
+    </script>
+
+    <!-- ── THE LATENT FORM v2 ──
+         A branching dendrite lives in the entire viewport.
+         It is only visible where it is being observed.
+         An autonomous eye drifts. Your cursor is a second eye.
+         Click releases a shockwave. Drag paints the form into existence.
+         Left alone, the system dreams: cell → helix → waveform → spiral. -->
+    <script>
+    (function () {
+    'use strict';
+    const canvas = document.getElementById('gameCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) { canvas.style.opacity = '0'; return; }
+
+    const CFG = {
+        dendriteParticles: 2400,
+        dustParticles: 280,
+        treeDepth: 6,
+        trunkCount: 3,
+        obsRadiusBase: 0.24,   // fraction of min(W,H)
+        mouseRadius: 170,
+        obsSpeed: 0.000155,
+        memoryDecay: 0.9935,
+        dreamHoldMs: 13000,    // how long each dream archetype holds
+        dreamFadeMs: 2800,     // crossfade between archetypes
+        dreamInRate: 0.00045,  // dreamMix approach rates (per ms)
+        dreamOutRate: 0.0025,
+    };
+
+    let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, obsRadiusBase = 220;
+    let branches = [], particles = [], dust = [], waves = [];
+    let obsX = 0, obsY = 0, obsR = 200;
+    let lastT = 0, fadeIn = 0;
+    let scrollWind = 0, lastScrollY = 0;
+
+    /* dream state machine */
+    const ARCH = ['cell', 'helix', 'wave', 'spiral'];
+    let dreaming = false, dreamMix = 0, archIdx = 0, archFrom = 0, archT = 1, dreamTimer = 0;
+    let ALT = {}; // per-archetype particle targets (Float32Array pairs)
+
+    /* ───── setup ───── */
+    function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = (W * DPR) | 0;
+        canvas.height = (H * DPR) | 0;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        CX = W * 0.5;
+        CY = H * 0.5;
+        obsRadiusBase = Math.min(W, H) * CFG.obsRadiusBase;
+        build();
+    }
+
+    function build() {
+        buildDendrite();
+        buildParticles();
+        buildAlt();
+        buildDust();
+    }
+
+    /* ───── the hidden tree ───── */
+    function buildDendrite() {
+        branches = [];
+        function grow(x, y, angle, length, depth, width, seed) {
+            const steps = Math.max(6, Math.floor(length / 7));
+            const pts = [];
+            for (let i = 0; i <= steps; i++) {
+                const t = i / steps;
+                const a = angle + Math.sin(t * Math.PI * 1.6 + seed) * 0.18;
+                const px = x + Math.cos(a) * length * t;
+                const py = y + Math.sin(a) * length * t;
+                pts.push({ x: px, y: py });
+            }
+            branches.push({ pts, width, depth });
+            const end = pts[pts.length - 1];
+            if (depth > 0) {
+                const nChildren = depth > 3 ? 2 : (Math.random() < 0.4 ? 3 : 2);
+                for (let i = 0; i < nChildren; i++) {
+                    const spread = (i - (nChildren - 1) / 2) * (0.5 + Math.random() * 0.2);
+                    const cAngle = angle + spread + (Math.random() - 0.5) * 0.25;
+                    const cLength = length * (0.64 + Math.random() * 0.16);
+                    grow(end.x, end.y, cAngle, cLength, depth - 1, width * 0.72, seed + i * 17);
+                }
+            }
+        }
+        for (let i = 0; i < CFG.trunkCount; i++) {
+            const startX = W * (0.18 + i * 0.32) + (Math.random() - 0.5) * 60;
+            const angle = -Math.PI / 2 + (i - (CFG.trunkCount - 1) / 2) * 0.32 + (Math.random() - 0.5) * 0.18;
+            const length = H * 0.30 + Math.random() * 70;
+            const width = 9 + Math.random() * 3;
+            grow(startX, H + 40, angle, length, CFG.treeDepth, width, i * 100);
+        }
+    }
+
+    function buildParticles() {
+        particles = [];
+        let totalW = 0;
+        for (const b of branches) totalW += b.width * b.width;
+        for (const br of branches) {
+            const weight = (br.width * br.width) / totalW;
+            const count = Math.max(2, Math.floor(weight * CFG.dendriteParticles));
+            for (let i = 0; i < count; i++) {
+                const t = Math.random();
+                const idx = Math.min(br.pts.length - 1, Math.floor(t * br.pts.length));
+                const pt = br.pts[idx];
+                const scatter = br.width * 0.42 + 1.4;
+                const a = Math.random() * Math.PI * 2;
+                const r = Math.sqrt(Math.random()) * scatter;
+                const hx = pt.x + Math.cos(a) * r;
+                const hy = pt.y + Math.sin(a) * r;
+                particles.push({
+                    homeX: hx, homeY: hy,
+                    x: hx + (Math.random() - 0.5) * 55,
+                    y: hy + (Math.random() - 0.5) * 55,
+                    vx: 0, vy: 0,
+                    seed: Math.random() * 1000,
+                    size: 0.4 + Math.random() * 0.9,
+                    memory: 0,
+                });
+            }
+        }
+    }
+
+    /* ───── dream archetypes: every particle gets 4 alternate homes ───── */
+    function buildAlt() {
+        const N = particles.length;
+        ARCH.forEach((name) => { ALT[name] = new Float32Array(N * 2); });
+        const minWH = Math.min(W, H);
+        const organelles = [];
+        for (let o = 0; o < 4; o++) {
+            const a = Math.random() * Math.PI * 2;
+            const r = minWH * 0.16;
+            organelles.push([CX + Math.cos(a) * r, CY + Math.sin(a) * r]);
+        }
+        for (let i = 0; i < N; i++) {
+            const u = i / N;
+            const j = () => (Math.random() - 0.5);
+            // helix — vertical double strand (biology)
+            {
+                const strand = i % 2;
+                const y = CY + (u - 0.5) * H * 0.58;
+                const ang = u * Math.PI * 2 * 3.25 + strand * Math.PI;
+                ALT.helix[i * 2] = CX + Math.cos(ang) * W * 0.135 + j() * 7;
+                ALT.helix[i * 2 + 1] = y + j() * 7;
+            }
+            // wave — three offset oscilloscope traces (cs)
+            {
+                const trace = i % 3;
+                ALT.wave[i * 2] = W * 0.12 + u * W * 0.76;
+                ALT.wave[i * 2 + 1] = CY + Math.sin(u * Math.PI * 7 + trace * 1.1) * H * 0.11 + (trace - 1) * 16 + j() * 3;
+            }
+            // spiral — three-armed elliptical galaxy (drift)
+            {
+                const arm = i % 3;
+                const rr = Math.sqrt(u) * minWH * 0.44;
+                const th = u * Math.PI * 4.6 + arm * (Math.PI * 2 / 3);
+                ALT.spiral[i * 2] = CX + Math.cos(th) * rr * 1.12;
+                ALT.spiral[i * 2 + 1] = CY + Math.sin(th) * rr * 0.82;
+            }
+            // cell — membrane + nucleus + organelles (field biology)
+            {
+                const k = i % 10;
+                let x, y;
+                if (k < 7) {
+                    const a = u * Math.PI * 2 * 2.3;
+                    const r = minWH * 0.31 * (1 + (Math.random() - 0.5) * 0.025);
+                    x = CX + Math.cos(a) * r; y = CY + Math.sin(a) * r;
+                } else if (k < 9) {
+                    const a = Math.random() * Math.PI * 2;
+                    const r = minWH * 0.15 * Math.sqrt(Math.random());
+                    x = CX + Math.cos(a) * r; y = CY + Math.sin(a) * r;
+                } else {
+                    const o = organelles[(Math.random() * 4) | 0];
+                    const a = Math.random() * Math.PI * 2;
+                    const r = minWH * 0.05 * Math.sqrt(Math.random());
+                    x = o[0] + Math.cos(a) * r; y = o[1] + Math.sin(a) * r;
+                }
+                ALT.cell[i * 2] = x; ALT.cell[i * 2 + 1] = y;
+            }
+        }
+    }
+
+    function buildDust() {
+        dust = [];
+        for (let i = 0; i < CFG.dustParticles; i++) {
+            dust.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                vx: (Math.random() - 0.5) * 0.12,
+                vy: (Math.random() - 0.5) * 0.12,
+                size: 0.35 + Math.random() * 0.4,
+            });
+        }
+    }
+
+    /* ───── input ───── */
+    const mouse = { x: -9999, y: -9999, active: false };
+    let painting = false, downOK = false, dragged = false, lastPX = 0, lastPY = 0;
+    window.addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+        // drag-to-reveal: painting the form into existence
+        if (painting && downOK) {
+            const dx = mouse.x - lastPX, dy = mouse.y - lastPY;
+            if (dx * dx + dy * dy > 576) { // 24px
+                dragged = true;
+                waves.push({ x: mouse.x, y: mouse.y, radius: 0, age: 0, life: 850, small: true });
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    const ddx = p.x - mouse.x, ddy = p.y - mouse.y;
+                    const d2 = ddx * ddx + ddy * ddy;
+                    if (d2 < 3600) {
+                        const k = 1 - Math.sqrt(d2) / 60;
+                        if (k > p.memory) p.memory = k;
+                    }
+                }
+                lastPX = mouse.x; lastPY = mouse.y;
+            }
+        }
+    }, { passive: true });
+    window.addEventListener('pointerleave', () => { mouse.active = false; });
+    window.addEventListener('blur', () => { mouse.active = false; painting = false; });
+    window.addEventListener('pointerdown', (e) => {
+        downOK = W > 768 && !e.target.closest('a, button, input, textarea, .terminal, .hud');
+        painting = downOK;
+        dragged = false;
+        lastPX = e.clientX; lastPY = e.clientY;
+    });
+    window.addEventListener('pointerup', (e) => {
+        if (painting && downOK && !dragged && W > 768) bigPulse(e.clientX, e.clientY);
+        painting = false; downOK = false;
+    });
+
+    // scroll wind — dust blows against scroll velocity
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        scrollWind += ((y - lastScrollY) - scrollWind) * 0.25;
+        lastScrollY = y;
+    }, { passive: true });
+
+    function bigPulse(x, y) {
+        waves.push({ x: x, y: y, radius: 0, age: 0, life: 1500, small: false });
+        document.dispatchEvent(new CustomEvent('latent:pulse', { detail: { x: x, y: y, small: false } }));
+    }
+
+    /* ───── colors ───── */
+    function palette() {
+        const dark = document.body.classList.contains('dark-mode');
+        return dark
+            ? { base: [128, 122, 112], accent: [255, 138, 92], dustA: 0.06, ringA: 0.15 }
+            : { base: [128,96,124], accent: [170,28,84], dustA: 0.05, ringA: 0.15 };
+    }
+
+    /* ───── dream api ───── */
+    function setDream(v) {
+        if (v === dreaming) return dreaming;
+        if (v && (!particles.length || W <= 768)) return dreaming;
+        dreaming = v;
+        if (v) dreamTimer = 0;
+        document.dispatchEvent(new CustomEvent('latent:dream', { detail: { on: v } }));
+        return dreaming;
+    }
+    function morph(name) {
+        const map = { cell: 'cell', helix: 'helix', dna: 'helix', wave: 'wave', sine: 'wave', oscilloscope: 'wave', spiral: 'spiral', galaxy: 'spiral' };
+        const n = map[name];
+        if (!n) return null;
+        if (!dreaming) setDream(true);
+        archFrom = archIdx;
+        archIdx = ARCH.indexOf(n);
+        archT = 0;
+        dreamTimer = 0;
+        return n;
+    }
+
+    /* ───── loop ───── */
+    function frame(t) {
+        requestAnimationFrame(frame);
+        if (W <= 768) return;
+
+        const dt = lastT ? Math.min(t - lastT, 50) : 16;
+        lastT = t;
+        fadeIn = Math.min(1, fadeIn + 0.015);
+
+        // dream state machine
+        if (dreaming) {
+            dreamTimer += dt;
+            if (dreamTimer > CFG.dreamHoldMs) {
+                dreamTimer = 0;
+                archFrom = archIdx;
+                archIdx = (archIdx + 1) % ARCH.length;
+                archT = 0;
+            }
+            archT = Math.min(1, archT + dt / CFG.dreamFadeMs);
+            dreamMix += (1 - dreamMix) * Math.min(1, dt * CFG.dreamInRate);
+        } else {
+            dreamMix += (0 - dreamMix) * Math.min(1, dt * CFG.dreamOutRate);
+        }
+        const dm = dreamMix * dreamMix * (3 - 2 * dreamMix);
+        const e = archT * archT * (3 - 2 * archT);
+        const aFrom = ALT[ARCH[archFrom]], aTo = ALT[ARCH[archIdx]];
+
+        // Autonomous observer — Lissajous with a slow secondary drift so it
+        // doesn't retrace itself exactly
+        const phase = t * CFG.obsSpeed + Math.sin(t * 0.00022) * 2.1;
+        obsX = CX + Math.cos(phase * 1.31) * (W * 0.32);
+        obsY = CY + Math.sin(phase * 1.73) * (H * 0.34);
+        obsR = obsRadiusBase * (1 + Math.sin(t * 0.0005) * 0.12);
+        const obsR2 = obsR * obsR;
+
+        const C = palette();
+        ctx.clearRect(0, 0, W, H);
+
+        // Warm halo around the observation eye
+        const atm = ctx.createRadialGradient(obsX, obsY, 0, obsX, obsY, obsR * 1.35);
+        atm.addColorStop(0, 'rgba(214,76,140,' + (0.055 * fadeIn).toFixed(3) + ')');
+        atm.addColorStop(1, 'rgba(214,76,140,0)');
+        ctx.fillStyle = atm;
+        ctx.fillRect(obsX - obsR * 1.35, obsY - obsR * 1.35, obsR * 2.7, obsR * 2.7);
+
+        // Dust (background texture, blown by scroll wind)
+        scrollWind *= 0.94;
+        const windX = Math.max(-3, Math.min(3, scrollWind * 0.06));
+        const dustCol = 'rgba(' + C.base[0] + ',' + C.base[1] + ',' + C.base[2] + ',' + (C.dustA * fadeIn).toFixed(3) + ')';
+        ctx.fillStyle = dustCol;
+        for (let i = 0; i < dust.length; i++) {
+            const d = dust[i];
+            d.x += d.vx - windX; d.y += d.vy;
+            if (d.x < 0) d.x = W; else if (d.x > W) d.x = 0;
+            if (d.y < 0) d.y = H; else if (d.y > H) d.y = 0;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+        }
+
+        // Advance waves
+        for (let i = waves.length - 1; i >= 0; i--) {
+            const sw = waves[i];
+            sw.radius += sw.small ? 4.2 : 5.5;
+            sw.age += dt;
+            if (sw.age > sw.life) waves.splice(i, 1);
+        }
+
+        // Update + draw particles
+        const mActive = mouse.active;
+        const mx = mouse.x, my = mouse.y;
+        const mouseR2 = CFG.mouseRadius * CFG.mouseRadius;
+        const swCount = waves.length;
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            let coh = 0;
+
+            // Auto observer coherence (quadratic falloff inside obsR)
+            const dxA = p.x - obsX, dyA = p.y - obsY;
+            const dA2 = dxA * dxA + dyA * dyA;
+            if (dA2 < obsR2) {
+                const k = 1 - Math.sqrt(dA2) / obsR;
+                coh = k * k;
+            }
+
+            // Cursor coherence (secondary observer)
+            if (mActive) {
+                const dxM = p.x - mx, dyM = p.y - my;
+                const dM2 = dxM * dxM + dyM * dyM;
+                if (dM2 < mouseR2) {
+                    const k = 1 - Math.sqrt(dM2) / CFG.mouseRadius;
+                    const v = k * k;
+                    if (v > coh) coh = v;
+                }
+            }
+
+            // Wave coherence (band-pass ring)
+            for (let s = 0; s < swCount; s++) {
+                const sw = waves[s];
+                const dxS = p.x - sw.x, dyS = p.y - sw.y;
+                const dS = Math.sqrt(dxS * dxS + dyS * dyS);
+                const bandW = sw.small ? 42 : 55;
+                const band = Math.abs(dS - sw.radius);
+                if (band < bandW) {
+                    const k = (1 - band / bandW) * (1 - sw.age / sw.life);
+                    if (k > coh) coh = k;
+                }
+            }
+
+            // Fade-out memory: structure lingers briefly after observation moves on
+            p.memory = Math.max(p.memory * CFG.memoryDecay, coh);
+
+            // Target: dream blend between archetype (from → to), then blend with tree home
+            const i2 = i * 2;
+            const ax = aFrom[i2] + (aTo[i2] - aFrom[i2]) * e;
+            const ay = aFrom[i2 + 1] + (aTo[i2 + 1] - aFrom[i2 + 1]) * e;
+
+            // The tree is "true", noise is a wobble that fades as memory rises.
+            // Dreaming calms the wobble too — dream shapes resolve crisply.
+            const wobble = 1 - dm * 0.85;
+            const phase1 = t * 0.0008 + p.seed;
+            const noiseOffX = Math.sin(phase1) * 42 + Math.cos(phase1 * 1.7) * 20;
+            const noiseOffY = Math.cos(phase1 * 1.3) * 42 + Math.sin(phase1 * 2.1) * 20;
+            const disp = 1 - p.memory;
+            const targetX = p.homeX + (ax - p.homeX) * dm + noiseOffX * disp * wobble;
+            const targetY = p.homeY + (ay - p.homeY) * dm + noiseOffY * disp * wobble;
+
+            // Inertial follow — stronger pull when coherent
+            const stiffness = 0.10 + p.memory * 0.10;
+            p.vx = p.vx * 0.85 + (targetX - p.x) * stiffness;
+            p.vy = p.vy * 0.85 + (targetY - p.y) * stiffness;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            // Color + alpha driven by memory (dream lifts the global floor)
+            const m = p.memory;
+            const alpha = Math.min(1, (0.07 + m * 0.88 + dm * 0.34) * fadeIn);
+            const sz = p.size * (1 + m * 1.4 + dm * 0.6);
+
+            const cr = (C.base[0] + (C.accent[0] - C.base[0]) * m) | 0;
+            const cg = (C.base[1] + (C.accent[1] - C.base[1]) * m) | 0;
+            const cb = (C.base[2] + (C.accent[2] - C.base[2]) * m) | 0;
+
+            ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha.toFixed(3) + ')';
+            if (sz < 1.2) {
+                ctx.fillRect(p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+            } else {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Draw wave rings (the visible "measurement pulse")
+        for (let s = 0; s < swCount; s++) {
+            const sw = waves[s];
+            const o = 1 - sw.age / sw.life;
+            if (o <= 0) continue;
+            ctx.strokeStyle = 'rgba(214,76,140,' + ((sw.small ? 0.25 : 0.35) * o * fadeIn).toFixed(3) + ')';
+            ctx.lineWidth = (sw.small ? 1 : 1.6) * o + 0.3;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        // Observation ring (subtle "measurement apparatus" indicator)
+        ctx.strokeStyle = 'rgba(214,76,140,' + (C.ringA * fadeIn).toFixed(3) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([2, 14]);
+        ctx.beginPath();
+        ctx.arc(obsX, obsY, obsR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Radar sweep inside the observation ring + pulsing eye
+        const sweep = t * 0.0011;
+        for (let k = 0; k < 16; k++) {
+            const a = sweep - k * 0.05;
+            const al = (k === 0 ? 0.16 : 0.10 * (1 - k / 16)) * fadeIn;
+            ctx.strokeStyle = 'rgba(214,76,140,' + al.toFixed(3) + ')';
+            ctx.lineWidth = k === 0 ? 1 : 0.7;
+            ctx.beginPath();
+            ctx.moveTo(obsX, obsY);
+            ctx.lineTo(obsX + Math.cos(a) * obsR, obsY + Math.sin(a) * obsR);
+            ctx.stroke();
+        }
+        const eyeR = 2 + Math.sin(t * 0.004) * 0.8;
+        ctx.fillStyle = 'rgba(214,76,140,' + (0.5 * fadeIn).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(obsX, obsY, eyeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cursor ring (very faint — hints at "you are also an observer")
+        if (mActive) {
+            ctx.strokeStyle = 'rgba(214,76,140,' + (C.ringA * 0.55 * fadeIn).toFixed(3) + ')';
+            ctx.lineWidth = 0.7;
+            ctx.setLineDash([2, 12]);
+            ctx.beginPath();
+            ctx.arc(mx, my, CFG.mouseRadius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+    }
+
+    // Exposed for the terminal overlay and the rest of the site
+    window.__latent = {
+        revealAll: function () { for (let i = 0; i < particles.length; i++) particles[i].memory = 1; },
+        forgetAll: function () { for (let i = 0; i < particles.length; i++) particles[i].memory = 0; },
+        pulse: function (x, y) { bigPulse(x || W / 2, y || H / 2); },
+        count: function () { return particles.length; },
+        dream: setDream,
+        morph: morph,
+        state: function () { return dreaming ? 'DREAMING' : 'OBSERVING'; },
+        arch: function () { return ARCH[archIdx]; }
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(frame);
+    })();
+    </script>
+
+    <!-- ── BOOT CALIBRATION ──
+         First visit of the session: a short "calibrating observer" sequence
+         holds the entrance reveals until it lifts. Skippable with a click. -->
+    <script>
+    (function () {
+        'use strict';
+        var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var small = window.innerWidth <= 768;
+        var seen = false;
+        try { seen = sessionStorage.getItem('booted') === '1'; } catch (err) {}
+        if (rm || small || seen) { window.__bootActive = false; return; }
+        window.__bootActive = true;
+        document.documentElement.classList.add('booting');
+        var ov = document.createElement('div');
+        ov.className = 'boot';
+        ov.setAttribute('aria-hidden', 'true');
+        ov.innerHTML = '<div class="boot-inner">' +
+            '<div class="boot-line">observer init ........ <span>ok</span></div>' +
+            '<div class="boot-line">latent form ......... <span>2400 nodes</span></div>' +
+            '<div class="boot-line">calibrating optics .. <span>ok</span></div>' +
+            '<div class="boot-bar"><div class="boot-bar-fill"></div></div>' +
+            '</div>';
+        document.body.appendChild(ov);
+        var lines = ov.querySelectorAll('.boot-line');
+        var fill = ov.querySelector('.boot-bar-fill');
+        var t0 = 120, step = 300, fin = 1350;
+        lines.forEach(function (l, i) {
+            setTimeout(function () { l.classList.add('on'); }, t0 + i * step);
+        });
+        setTimeout(function () { fill.style.width = '38%'; }, t0 + 60);
+        setTimeout(function () { fill.style.width = '71%'; }, t0 + step + 60);
+        setTimeout(function () { fill.style.width = '100%'; }, t0 + 2 * step + 60);
+        var done = false;
+        function finish() {
+            if (done) return;
+            done = true;
+            window.__bootActive = false;
+            ov.classList.add('done');
+            document.documentElement.classList.remove('booting');
+            try { sessionStorage.setItem('booted', '1'); } catch (err) {}
+            document.dispatchEvent(new CustomEvent('site-booted'));
+            setTimeout(function () { ov.remove(); }, 600);
+        }
+        setTimeout(finish, fin);
+        window.addEventListener('pointerdown', finish, { once: true });
+        window.addEventListener('keydown', finish, { once: true });
+    })();
+    </script>
+
+    <!-- ══════════ ENHANCEMENT LAYER · CORE ══════════ -->
+    <script>
+    (function () {
+    'use strict';
+    const doc = document.documentElement;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer  = matchMedia('(pointer: fine)').matches || matchMedia('(hover: hover)').matches;
+
+    /* ── boot handoff ── */
+    function whenBooted(cb) {
+        if (!window.__bootActive) { cb(); return; }
+        document.addEventListener('site-booted', cb, { once: true });
+    }
+
+    /* ── specimen tray + toast ── */
+    const collected = [];
+    const toastEl = document.createElement('div');
+    toastEl.className = 'toast';
+    toastEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(toastEl);
+    let toastT = null;
+    function toast(html) {
+        toastEl.innerHTML = html;
+        toastEl.classList.add('on');
+        clearTimeout(toastT);
+        toastT = setTimeout(() => toastEl.classList.remove('on'), 2200);
+    }
+
+    /* ── sonar audio (generative, opt-in, no assets) ── */
+    function syncSoundBtn() {
+        const b = document.getElementById('soundToggle');
+        if (b) b.innerHTML = '<span>' + (Sound.on ? '◉' : '○') + '</span> sound: ' + (Sound.on ? 'on' : 'off');
+    }
+    const Sound = {
+        ctx: null,
+        on: false,
+        ensure() {
+            if (!this.ctx) {
+                try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) { return; }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        },
+        env(freq, type, dur, vol, slideTo) {
+            if (!this.on || !this.ctx || this.ctx.state !== 'running') return;
+            const t = this.ctx.currentTime;
+            const o = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(freq, t);
+            if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g); g.connect(this.ctx.destination);
+            o.start(t); o.stop(t + dur + 0.02);
+        },
+        ping(f) { f = f || 560; this.env(f, 'sine', 0.55, 0.05, f * 0.55); this.env(f * 2.01, 'sine', 0.3, 0.014, f); },
+        tick() { this.env(1900, 'square', 0.03, 0.012); },
+        blip() { this.env(840, 'triangle', 0.05, 0.02, 620); },
+        thump() { this.env(140, 'sine', 0.22, 0.06, 90); },
+        sink() { this.env(300, 'sine', 0.8, 0.05, 90); },
+        rise() { this.env(392, 'sine', 0.5, 0.04, 660); },
+        toggle() {
+            this.on = !this.on;
+            if (this.on) { this.ensure(); if (this.ctx && this.ctx.state === 'running') this.ping(660); }
+            try { localStorage.setItem('snd', this.on ? '1' : '0'); } catch (err) {}
+            syncSoundBtn();
+            return this.on;
+        }
+    };
+    try { Sound.on = localStorage.getItem('snd') === '1'; } catch (err) {}
+    window.addEventListener('pointerdown', () => { if (Sound.on) Sound.ensure(); }, { passive: true });
+    syncSoundBtn();
+    const soundBtn = document.getElementById('soundToggle');
+    if (soundBtn) soundBtn.addEventListener('click', () => Sound.toggle());
+
+    // sonar hooks — the canvas and lab layer announce events
+    document.addEventListener('latent:pulse', (e) => {
+        if (e.detail && e.detail.small) Sound.tick(); else Sound.ping();
+    });
+    document.addEventListener('latent:dream', (e) => {
+        if (e.detail && e.detail.on) Sound.sink(); else Sound.rise();
+    });
+
+    /* ── 1. text scramble engine (decode effect) ── */
+    const GLYPHS = '!<>-_\\/[]{}—=+*^?#01';
+    function scramble(node, finalText, opts) {
+        opts = opts || {};
+        const frames = opts.frames || 24;
+        const fromRandom = !!opts.fromRandom;
+        if (node.__scrambleRaf) cancelAnimationFrame(node.__scrambleRaf);
+        const isText = node.nodeType === 3;
+        const len = finalText.length;
+        const q = [];
+        for (let i = 0; i < len; i++) {
+            const ch = finalText[i];
+            if (/\s/.test(ch)) { q.push({ f: ch, s: 0, e: 0 }); continue; }
+            const s = Math.floor(Math.random() * frames * 0.45);
+            q.push({ f: ch, s: s, e: s + 6 + Math.floor(Math.random() * frames * 0.6) });
+        }
+        let fr = 0;
+        function step() {
+            let out = '', done = 0;
+            for (const c of q) {
+                if (fr >= c.e) { out += c.f; done++; }
+                else if (fr >= c.s) out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
+                else out += fromRandom ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : c.f;
+            }
+            if (isText) node.nodeValue = out; else node.textContent = out;
+            if (done < len) { fr++; node.__scrambleRaf = requestAnimationFrame(step); }
+            else node.__scrambleRaf = null;
+        }
+        step();
+    }
+    function bindScramble(el) {
+        let target = el.querySelector('.ttl');
+        let text;
+        if (target) { text = target.textContent; target = target.firstChild; }
+        else {
+            for (const n of el.childNodes) {
+                if (n.nodeType === 3 && n.textContent.trim()) { target = n; text = n.nodeValue; break; }
+            }
+        }
+        if (!target || !text || !text.trim()) return;
+        el.addEventListener('mouseenter', () => {
+            if (reduceMotion) return;
+            scramble(target, text, { frames: 16 });
+        });
+    }
+    whenBooted(() => {
+        const titleSpans = document.querySelectorAll('.site-title a .ttl, .mobile-site-title a .ttl');
+        titleSpans.forEach((span) => {
+            const txt = span.textContent;
+            if (!reduceMotion) scramble(span.firstChild, txt, { frames: 36, fromRandom: true });
+        });
+    });
+    document.querySelectorAll(
+        '.nav-list a, .article-title, .site-title a, .mobile-site-title a, .more-links a'
+    ).forEach(bindScramble);
+
+    /* ── 2. typewriter bio with blinking caret ── */
+    const bio = document.querySelector('.bio');
+    if (bio && !reduceMotion) {
+        whenBooted(() => {
+            const full = bio.textContent.trim();
+            bio.setAttribute('aria-label', full);
+            bio.textContent = '';
+            const typed = document.createElement('span');
+            typed.setAttribute('aria-hidden', 'true');
+            bio.appendChild(typed);
+            const caret = document.createElement('span');
+            caret.className = 'type-caret';
+            caret.setAttribute('aria-hidden', 'true');
+            bio.appendChild(caret);
+            let i = 0;
+            const tick = () => {
+                i++;
+                typed.textContent = full.slice(0, i);
+                if (i < full.length) setTimeout(tick, 22 + Math.random() * 34);
+            };
+            setTimeout(tick, 380);
+        });
+    }
+
+    /* ── 3. staggered entrance reveals (blur-to-sharp rise) ── */
+    const revealEls = document.querySelectorAll(
+        '.section-label, .article-list, .more-links, .site-footer, .site-title, .nav-list, .divider, .toggle-light'
+    );
+    revealEls.forEach((el) => {
+        el.classList.add('reveal');
+        // stagger delay only for elements already in the first viewport
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+            el.style.animationDelay = (140 + Array.prototype.indexOf.call(revealEls, el) * 55) + 'ms';
+        }
+    });
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            for (const en of entries) {
+                if (en.isIntersecting) {
+                    en.target.classList.add('in');
+                    io.unobserve(en.target);
+                    // section label decodes itself the first time it surfaces
+                    if (en.target.classList.contains('section-label') && !reduceMotion) {
+                        const node = en.target.firstChild;
+                        if (node && node.nodeType === 3) scramble(node, en.target.textContent, { frames: 20 });
+                    }
+                }
+            }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        revealEls.forEach((el) => io.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add('in'));
+    }
+
+    /* ── 4. magnetic links ── */
+    if (finePointer && !reduceMotion) {
+        document.querySelectorAll('.nav-list a, .more-links a, .toggle-light, .toggle-sound').forEach((el) => {
+            el.addEventListener('mousemove', (e) => {
+                const r = el.getBoundingClientRect();
+                const dx = e.clientX - (r.left + r.width / 2);
+                const dy = e.clientY - (r.top + r.height / 2);
+                el.style.transform = 'translate(' + (dx * 0.16).toFixed(1) + 'px,' + (dy * 0.22).toFixed(1) + 'px)';
+            });
+            el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+    }
+
+    /* ── 5. custom observer cursor (dot + lagging ring) ── */
+    if (finePointer && !reduceMotion) {
+        doc.classList.add('has-custom-cursor');
+        const dot = document.createElement('div'); dot.id = 'cursorDot';
+        const ring = document.createElement('div'); ring.id = 'cursorRing';
+        document.body.append(ring, dot);
+        let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+        let rx = tx, ry = ty, scale = 1, tScale = 1, shown = false;
+        window.addEventListener('pointermove', (e) => {
+            tx = e.clientX; ty = e.clientY;
+            if (!shown) { shown = true; rx = tx; ry = ty; dot.style.opacity = 1; ring.style.opacity = 1; }
+        }, { passive: true });
+        document.addEventListener('mouseover', (e) => {
+            tScale = e.target.closest('a, button, .article-item') ? 1.7 : 1;
+            const native = e.target.closest('input, textarea');
+            dot.style.opacity = native ? 0 : (shown ? 1 : 0);
+            ring.style.opacity = native ? 0 : (shown ? 1 : 0);
+        });
+        document.documentElement.addEventListener('mouseleave', () => {
+            dot.style.opacity = 0; ring.style.opacity = 0; shown = false;
+        });
+        window.addEventListener('pointerdown', () => { scale = 0.72; });
+        window.addEventListener('pointerup', () => { scale = 1; });
+        window.addEventListener('blur', () => { dot.style.opacity = 0; ring.style.opacity = 0; shown = false; });
+        (function loop() {
+            rx += (tx - rx) * 0.18;
+            ry += (ty - ry) * 0.18;
+            scale += (tScale - scale) * 0.2;
+            ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+            dot.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
+            requestAnimationFrame(loop);
+        })();
+    }
+
+    /* ── 6. HUD status readout ── */
+    const hud = document.createElement('div');
+    hud.className = 'hud';
+    hud.setAttribute('aria-hidden', 'true');
+    hud.innerHTML = '<span class="hud-dot"></span><span id="hudFps">-- FPS</span>' +
+        '<span class="hud-sep">·</span><span id="hudView">--</span>' +
+        '<span class="hud-sep">·</span><span id="hudClock">--:--:--</span>' +
+        '<span class="hud-sep">·</span><span id="hudTheme">LIGHT</span>' +
+        '<span class="hud-sep">·</span><span id="hudState">OBSERVING</span>';
+    document.body.appendChild(hud);
+    const hudFps = hud.querySelector('#hudFps');
+    const hudView = hud.querySelector('#hudView');
+    const hudClock = hud.querySelector('#hudClock');
+    const hudTheme = hud.querySelector('#hudTheme');
+    const hudState = hud.querySelector('#hudState');
+    let frames = 0;
+    (function fpsLoop() { frames++; requestAnimationFrame(fpsLoop); })();
+    setInterval(() => {
+        hudFps.textContent = frames + ' FPS';
+        window.__fps = frames;
+        frames = 0;
+        hudState.textContent = window.__latent ? window.__latent.state() : 'OBSERVING';
+    }, 1000);
+    const setView = () => { hudView.textContent = window.innerWidth + '×' + window.innerHeight; };
+    window.addEventListener('resize', setView); setView();
+    const setClock = () => { hudClock.textContent = new Date().toTimeString().slice(0, 8); };
+    setClock(); setInterval(setClock, 1000);
+    const setHudTheme = () => {
+        hudTheme.textContent = document.body.classList.contains('dark-mode') ? 'DARK' : 'LIGHT';
+    };
+    new MutationObserver(setHudTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    setHudTheme();
+
+    /* ── 7. circular theme reveal (View Transitions API) ── */
+    const toggleBtn = document.querySelector('.toggle-light');
+    function applyTheme(dark) {
+        document.body.classList.toggle('dark-mode', dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (err) { /* private mode */ }
+        if (toggleBtn) toggleBtn.innerHTML = dark ? '<span>☀</span> Toggle White' : '<span>☾</span> Toggle Dark';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#121212' : '#d4e6ea');
+        if (window.__favicon) window.__favicon.render();
+    }
+    window.addEventListener('click', (e) => {
+        if (!e.target.closest('.toggle-light')) return;
+        e.preventDefault(); e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        const dark = !document.body.classList.contains('dark-mode');
+        if (reduceMotion || !document.startViewTransition) { applyTheme(dark); Sound.thump(); return; }
+        const r = toggleBtn.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) * 1.1;
+        const vt = document.startViewTransition(() => applyTheme(dark));
+        vt.ready.then(() => {
+            doc.animate(
+                { clipPath: [
+                    'circle(0px at ' + x + 'px ' + y + 'px)',
+                    'circle(' + rad.toFixed(0) + 'px at ' + x + 'px ' + y + 'px)'
+                ] },
+                { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+        }).catch(() => { /* transition skipped */ });
+        Sound.thump();
+    }, true);
+
+    /* ── shared surface for the lab layer ── */
+    window.SITE = {
+        doc: doc,
+        reduceMotion: reduceMotion,
+        finePointer: finePointer,
+        Sound: Sound,
+        toast: toast,
+        collected: collected,
+        whenBooted: whenBooted,
+        hud: hud,
+        applyTheme: applyTheme,
+        scramble: scramble
+    };
+    })();
+    </script>
+
+    <!-- ══════════ ENHANCEMENT LAYER · LAB ══════════ -->
+    <script>
+    (function () {
+    'use strict';
+    const S = window.SITE || {};
+    const doc = S.doc || document.documentElement;
+    const reduceMotion = S.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const Sound = S.Sound || { toggle() { return false; }, on: false, blip() {}, tick() {} };
+    const collected = S.collected || [];
+    const toast = S.toast || function () {};
+    const applyTheme = S.applyTheme || function (dark) { document.body.classList.toggle('dark-mode', dark); };
+
+    /* ── 8. latent interface studies: three skins, one shared shell engine ── */
+    const term = document.createElement('div');
+    term.className = 'terminal mode-observatory';
+    term.innerHTML =
+        '<div class="term-head">' +
+            '<div class="term-context"><span class="term-kicker">LATENT INTERFACE STUDIES</span><span class="term-caption">01 — OBSERVATORY</span></div>' +
+            '<div class="term-tools">' +
+                '<nav class="term-switcher" aria-label="Choose a terminal prototype">' +
+                    '<button type="button" data-mode="observatory" aria-pressed="true">01 / OBSERVATORY</button>' +
+                    '<button type="button" data-mode="living" aria-pressed="false">02 / LIVING</button>' +
+                    '<button type="button" data-mode="invisible" aria-pressed="false">03 / INVISIBLE</button>' +
+                '</nav>' +
+                '<button class="term-close" type="button" aria-label="Close field interface" title="Close (Esc)">×</button>' +
+            '</div>' +
+        '</div>' +
+        '<div class="term-body" aria-live="polite" aria-relevant="additions text"></div>' +
+        '<form class="term-line"><label class="term-prompt" for="termInput"><span class="prompt-glyph">◉</span><span class="p-user">observer</span><span class="p-path">field</span><span class="p-sym">›</span></label>' +
+        '<input id="termInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command input" placeholder="try help, morph helix, or neofetch"></form>';
+    document.body.appendChild(term);
+    const termBody = term.querySelector('.term-body');
+    const termInput = term.querySelector('#termInput');
+    const termCaption = term.querySelector('.term-caption');
+    let termOpen = false;
+    let activeMode = 'observatory';
+    const MODE_INFO = {
+        observatory: { index: '01', label: 'OBSERVATORY', glyph: '◉', user: 'observer', path: 'field', sym: '›' },
+        living: { index: '02', label: 'LIVING CONSOLE', glyph: '◈', user: 'specimen', path: 'field', sym: '↳' },
+        invisible: { index: '03', label: 'INVISIBLE LAYER', glyph: '∴', user: 'latent', path: '~', sym: '%' }
+    };
+    function updatePrompt() {
+        const info = MODE_INFO[activeMode];
+        const label = term.querySelector('.term-prompt');
+        label.innerHTML = '<span class="prompt-glyph">' + info.glyph + '</span><span class="p-user">' + info.user + '</span><span class="p-path">' + info.path + '</span><span class="p-sym">' + info.sym + '</span>';
+        termCaption.textContent = info.index + ' — ' + info.label;
+    }
+    function setMode(mode) {
+        if (!MODE_INFO[mode]) return;
+        activeMode = mode;
+        term.classList.remove('mode-observatory', 'mode-living', 'mode-invisible');
+        term.classList.add('mode-' + mode);
+        term.querySelectorAll('.term-switcher button').forEach((button) => {
+            button.setAttribute('aria-pressed', button.dataset.mode === mode ? 'true' : 'false');
+        });
+        updatePrompt();
+    }
+    term.querySelectorAll('.term-switcher button').forEach((button) => {
+        button.addEventListener('click', () => setMode(button.dataset.mode));
+    });
+    function print(text, cls) {
+        const line = document.createElement('div');
+        line.className = 't-line ' + (cls || 't-out');
+        line.textContent = text;
+        termBody.appendChild(line);
+        termBody.scrollTop = termBody.scrollHeight;
+        updateGeom();
+    }
+    const spanCls = (c, t) => {
+        const s = document.createElement('span');
+        s.className = c; s.textContent = t;
+        return s;
+    };
+    function appendPrompt(parent) {
+        const info = MODE_INFO[activeMode];
+        parent.appendChild(spanCls('prompt-glyph', info.glyph));
+        parent.appendChild(spanCls('p-user', info.user));
+        parent.appendChild(document.createTextNode(' '));
+        parent.appendChild(spanCls('p-path', info.path));
+        parent.appendChild(document.createTextNode(' '));
+        parent.appendChild(spanCls('p-sym', info.sym));
+    }
+    /* Keep the shell responsive without displaying fake window geometry. */
+    function updateGeom() {
+        term.style.setProperty('--output-height', Math.round(termBody.clientHeight) + 'px');
+    }
+    function printEcho(raw) {
+        const line = document.createElement('div');
+        line.className = 't-line t-cmd';
+        appendPrompt(line);
+        line.appendChild(document.createTextNode(' ' + raw));
+        termBody.appendChild(line);
+        termBody.scrollTop = termBody.scrollHeight;
+    }
+    function setOpen(v) {
+        termOpen = v;
+        term.classList.toggle('open', v);
+        if (v) {
+            if (!termBody.childElementCount) {
+                print('latent shell v2.0', 't-acc');
+                print('type `help`. tab completes. && chains. stay idle 45s and watch what the site dreams.');
+            }
+            setTimeout(() => termInput.focus(), 100);
+            updateGeom();
+        } else {
+            termInput.blur();
+            window.__dreamHold = false;
+        }
+    }
+    window.addEventListener('keydown', (e) => {
+        if (e.key === '`') {
+            if (termOpen && document.activeElement === termInput) return; // allow typing a backtick
+            e.preventDefault(); setOpen(!termOpen);
+        } else if (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault(); setOpen(!termOpen);
+        } else if (e.key === 'Escape' && termOpen) {
+            setOpen(false);
+        }
+    });
+    term.querySelector('.term-close').addEventListener('click', () => setOpen(false));
+    window.addEventListener('resize', updateGeom);
+    const termTrigger = document.getElementById('termTrigger');
+    if (termTrigger) termTrigger.addEventListener('click', () => setOpen(!termOpen));
+    const PAGES = ['about', 'field_notes', 'longreads', 'research', 'read_picks', 'rabbit-holes', 'tio', 'resume.pdf'];
+    const ARTICLES = Array.prototype.map.call(document.querySelectorAll('.article-item'), (el) => ({
+        date: (el.querySelector('.article-date') || { textContent: '' }).textContent.trim(),
+        title: (el.querySelector('.ttl') || { textContent: '' }).textContent.trim(),
+        tag: (el.querySelector('.article-tag') || { textContent: '' }).textContent.trim(),
+        href: el.querySelector('a.article-title') ? el.querySelector('a.article-title').getAttribute('href') : ''
+    }));
+    const OPENABLE = PAGES.concat(ARTICLES.map((a) => a.href).filter(Boolean));
+    const COMMANDS = ['help', 'whoami', 'about', 'contact', 'ls', 'articles', 'search', 'open', 'cat',
+        'theme', 'hud', 'observe', 'forget', 'pulse', 'dream', 'wake', 'morph', 'sound', 'top', 'samples',
+        'glitch', 'matrix', 'neofetch', 'fortune', 'joke', 'cowsay', 'echo', 'history', 'date', 'clear', 'exit'];
+    const BOOT = Date.now();
+    const FORTUNES = [
+        'the observer changes the observed. you knew that already.',
+        'the latent form is always there. you just have to look.',
+        'biology is chemistry with a deadline. cs is biology with a compiler.',
+        'every model is wrong. the trick is knowing which way.',
+        'data has a smell. field biologists know.',
+        'entropy wins eventually. write anyway.',
+        'the street stayed still for 300 million years. you have 40 minutes.',
+        'nature does not peer-review. it replicates.',
+        'coffee is a dependency. do not remove it.',
+        'measure twice, publish once.',
+        'an unobserved website dreams in four shapes.'
+    ];
+    const JOKES = [
+        'a biologist, a computer scientist and a writer walk into a bar. it is the same person.',
+        'why did the dendrite skip the shockwave? it needed space to branch out.',
+        'there are 10 types of visitors: those who read field notes, and those who skim.',
+        'i would tell you a udp joke, but you might not get it.',
+        'my model converged. my writing diverged. balance.',
+        'git commit -m "survived another revision"'
+    ];
+    const hist = []; let hi = -1;
+    termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+            if (hi < hist.length - 1) { hi++; termInput.value = hist[hist.length - 1 - hi]; }
+            e.preventDefault();
+        } else if (e.key === 'ArrowDown') {
+            if (hi > 0) { hi--; termInput.value = hist[hist.length - 1 - hi]; }
+            else { hi = -1; termInput.value = ''; }
+            e.preventDefault();
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const v = termInput.value;
+            if (!v.trim()) return;
+            const parts = v.split(/\s+/);
+            const first = parts[0].toLowerCase();
+            const argCmd = { open: true, cat: true, theme: true, morph: true };
+            let pool, isArg = false;
+            if (parts.length > 1 && argCmd[first]) {
+                isArg = true;
+                pool = first === 'theme' ? ['dark', 'light', 'toggle']
+                    : first === 'morph' ? ['cell', 'helix', 'wave', 'spiral']
+                    : OPENABLE;
+            } else {
+                pool = COMMANDS;
+            }
+            const prefix = (isArg ? parts.slice(1).join(' ') : parts[0]).toLowerCase();
+            const matches = pool.filter((c) => c.indexOf(prefix) === 0);
+            if (matches.length === 1) {
+                termInput.value = isArg ? parts[0] + ' ' + matches[0] : matches[0] + ' ';
+            } else if (matches.length > 1) {
+                print(matches.join('   '), 't-out');
+            }
+        }
+    });
+    term.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = termInput.value.trim();
+        if (!raw) return;
+        printEcho(raw);
+        hist.push(raw); hi = -1;
+        termInput.value = '';
+        Sound.blip();
+        const first = raw.split(/\s+/)[0].toLowerCase();
+        if (first !== 'dream' && first !== 'morph') window.__dreamHold = false;
+        raw.split('&&').forEach((chunk) => { const c = chunk.trim(); if (c) run(c); });
+    });
+    function editDist(a, b) {
+        const m = a.length, n = b.length;
+        const d = [];
+        for (let i = 0; i <= m; i++) { d.push([i]); for (let j = 1; j <= n; j++) d[i][j] = 0; }
+        for (let j = 0; j <= n; j++) d[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+                    d[i - 1][j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+            }
+        }
+        return d[m][n];
+    }
+    function suggest(cmd) {
+        let best = null, bestD = 3;
+        for (const c of COMMANDS) {
+            const v = editDist(cmd, c);
+            if (v < bestD) { bestD = v; best = c; }
+        }
+        return best;
+    }
+    function wrapText(text, width) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+            const next = cur ? cur + ' ' + w : w;
+            if (next.length > width) { if (cur) lines.push(cur); cur = w; }
+            else cur = next;
+        }
+        if (cur) lines.push(cur);
+        return lines.length ? lines : [''];
+    }
+    function cowsay(lines) {
+        const w = Math.max.apply(null, lines.map((l) => l.length));
+        const out = [' ' + '_'.repeat(w + 2)];
+        lines.forEach((l, i) => {
+            const pad = ' '.repeat(w - l.length);
+            let lft = '|', rgt = '|';
+            if (lines.length === 1) { lft = '<'; rgt = '>'; }
+            else if (i === 0) { lft = '/'; rgt = '\\'; }
+            else if (i === lines.length - 1) { lft = '\\'; rgt = '/'; }
+            out.push(lft + ' ' + l + pad + ' ' + rgt);
+        });
+        out.push(' ' + '-'.repeat(w + 2));
+        out.push('        \\   ^__^');
+        out.push('         \\  (oo)\\_______');
+        out.push('            (__)\\       )\\/\\');
+        out.push('                ||----w |');
+        out.push('                ||     ||');
+        return out.join('\n');
+    }
+    function neofetch() {
+        const art = [
+            '      \\      |      /',
+            '        \\    |    /',
+            '          \\  |  /',
+            '            \\|/',
+            '    ------------o------------',
+            '            /|\\',
+            '          /  |  \\',
+            '        /    |    \\',
+            '      /      |      \\'
+        ];
+        const uptime = Math.round((Date.now() - BOOT) / 1000);
+        const dark = document.body.classList.contains('dark-mode');
+        const n = (window.__latent && window.__latent.count) ? window.__latent.count() : 0;
+        const st = (window.__latent && window.__latent.state) ? window.__latent.state() : 'OFFLINE';
+        const info = [
+            'guest@latent',
+            '------------',
+            'kernel:    vanilla-js',
+            'shell:     latent-sh 2.0',
+            'uptime:    ' + uptime + 's',
+            'theme:     ' + (dark ? 'DARK' : 'LIGHT'),
+            'viewport:  ' + window.innerWidth + 'x' + window.innerHeight,
+            'fps:       ' + (window.__fps || 60),
+            'neurons:   ' + n + ' particles',
+            'state:     ' + st,
+            'samples:   ' + collected.length
+        ];
+        const width = Math.max.apply(null, art.map((l) => l.length)) + 6;
+        const rows = Math.max(art.length, info.length);
+        const out = [];
+        for (let i = 0; i < rows; i++) {
+            out.push((art[i] || '').padEnd(width, ' ') + (info[i] || ''));
+        }
+        print(out.join('\n'));
+    }
+    function fakeTop() {
+        const rnd = () => (0.2 + Math.random() * 11.8).toFixed(1);
+        const soundLine = '  sound.dsp      ' + (Sound.on ? String(rnd()).padStart(5) + '%   armed' : '  0.0 %   muted');
+        print('m.processes — 6 tasks\n\n' +
+            '  observerd      ' + rnd() + ' %   measuring\n' +
+            '  dendrite.tree  ' + rnd() + ' %   2400 nodes\n' +
+            '  dust.wind      ' + rnd() + ' %   drifting\n' +
+            '  typing.daemon  ' + rnd() + ' %   listening\n' +
+            soundLine + '\n' +
+            '  specimen.lab   ' + String(collected.length).padStart(5) + '     cultures', 't-acc');
+    }
+    function run(raw) {
+        const parts = raw.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+        const arg = parts.slice(1).join(' ');
+        switch (cmd) {
+            case 'help':
+                print('available commands:\n\n' +
+                    '  system   help · whoami · about · contact · date · echo · history · clear · exit\n' +
+                    '  site     ls · articles · search <q> · open <page> · theme <mode> · hud\n' +
+                    '  latent   observe · forget · pulse · dream · wake · morph <form>\n' +
+                    '           sound · top · samples · glitch · neofetch · fortune · joke · cowsay\n\n' +
+                    'tab completes · && chains · forms: cell / helix / wave / spiral', 't-acc');
+                break;
+            case 'whoami':
+                print('m. saad khan — biology × computer science.\ncurrent status: observing.');
+                break;
+            case 'about':
+                print('thoughts on biology, computer science & obviously on life.\n' +
+                      'this site collects field notes, long reads and research.\n' +
+                      'the background is a latent form — visible only where observed,\n' +
+                      'and it dreams when you stop looking.');
+                break;
+            case 'contact':
+                print('email     msaadkhan985@gmail.com\n' +
+                      'github    github.com/saadk985\n' +
+                      'linkedin  linkedin.com/in/saadk985\n' +
+                      'substack  substack.com/@saadk985', 't-acc');
+                break;
+            case 'ls':
+                print('about/  field_notes/  longreads/  research/\n' +
+                      'read_picks/  rabbit-holes/  tio (book)  resume.pdf');
+                break;
+            case 'articles': {
+                if (!ARTICLES.length) { print('no writings indexed yet.'); break; }
+                print(ARTICLES.map((a) => a.date + '  [' + a.tag + ']  ' + a.title).join('\n'), 't-acc');
+                break;
+            }
+            case 'search': {
+                const q = arg.toLowerCase();
+                if (!q) { print('usage: search <query>', 't-err'); break; }
+                const hits = ARTICLES.filter((a) =>
+                    (a.title + ' ' + a.tag).toLowerCase().indexOf(q) !== -1);
+                if (!hits.length) print('no matches for "' + q + '".');
+                else print(hits.map((a) => a.date + '  ' + a.title + '\n         → open ' + a.href).join('\n'), 't-acc');
+                break;
+            }
+            case 'open': case 'cat': {
+                const page = arg.toLowerCase();
+                if (OPENABLE.indexOf(page) !== -1) {
+                    print((cmd === 'cat' ? 'cat: streaming ' : 'navigating → ') + page, 't-acc');
+                    setTimeout(() => { window.location.href = page; }, 350);
+                } else {
+                    print((cmd === 'cat' ? 'cat: ' : 'open: ') + 'unknown target. try: ' + OPENABLE.join(', '), 't-err');
+                }
+                break;
+            }
+            case 'theme': {
+                const mode = arg.toLowerCase();
+                const dark = document.body.classList.contains('dark-mode');
+                if (mode === 'dark' && !dark) applyTheme(true);
+                else if (mode === 'light' && dark) applyTheme(false);
+                else if (mode === 'toggle' || mode === '') applyTheme(!dark);
+                else if (mode === 'dark' || mode === 'light') print('already in ' + mode + ' mode.');
+                else print('usage: theme [dark|light|toggle]', 't-err');
+                break;
+            }
+            case 'observe':
+                if (window.__latent && window.__latent.revealAll) {
+                    window.__latent.revealAll();
+                    print('measurement performed — the latent form resolves.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'forget':
+                if (window.__latent && window.__latent.forgetAll) {
+                    window.__latent.forgetAll();
+                    print('observation withdrawn — the form returns to noise.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'pulse':
+                if (window.__latent && window.__latent.pulse) {
+                    window.__latent.pulse(window.innerWidth / 2, window.innerHeight / 2);
+                    print('shockwave released at center.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'dream':
+                if (window.__latent && window.__latent.dream) {
+                    window.__dreamHold = true;
+                    window.__latent.dream(true);
+                    print('entering dream state — the form begins to drift.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'wake':
+                if (window.__latent && window.__latent.dream) {
+                    window.__dreamHold = false;
+                    window.__latent.dream(false);
+                    print('observation resumed.', 't-acc');
+                } else {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                }
+                break;
+            case 'morph': {
+                if (!window.__latent || !window.__latent.morph) {
+                    print('canvas offline (small viewport or reduced motion).', 't-err');
+                    break;
+                }
+                if (!arg) { print('usage: morph <cell|helix|wave|spiral>', 't-err'); break; }
+                const n = window.__latent.morph(arg.toLowerCase());
+                if (n) {
+                    window.__dreamHold = true;
+                    print('morphing the latent form → ' + n + '.', 't-acc');
+                } else {
+                    print('unknown form. try: cell, helix, wave, spiral', 't-err');
+                }
+                break;
+            }
+            case 'sound': {
+                const on = Sound.toggle();
+                print('sound ' + (on ? 'on — sonar armed.' : 'off.'), 't-acc');
+                break;
+            }
+            case 'top':
+                fakeTop();
+                break;
+            case 'samples':
+                if (!collected.length) print('no specimens collected yet. select some text on the page.');
+                else print(collected.length + ' specimens in tray:\n\n' +
+                    collected.map((s, i) => String(i + 1).padStart(3, ' ') + '  "' + s + '"').join('\n'), 't-acc');
+                break;
+            case 'glitch': case 'matrix': {
+                if (reduceMotion) { print('reduced motion — noise suppressed.'); break; }
+                const nodes = Array.prototype.map.call(
+                    document.querySelectorAll('.ttl'), (s) => s.firstChild).filter(Boolean);
+                nodes.forEach((node, i) => {
+                    const orig = node.nodeValue;
+                    const rounds = 3 + Math.floor(Math.random() * 3);
+                    let r = 0;
+                    const iv = setInterval(() => {
+                        r++;
+                        (S.scramble || function () {})(node, orig, { frames: 7 });
+                        if (r >= rounds) clearInterval(iv);
+                    }, 240 + (i % 5) * 90 + Math.random() * 120);
+                });
+                print('injecting noise into the render pipeline…', 't-acc');
+                break;
+            }
+            case 'neofetch':
+                neofetch();
+                break;
+            case 'fortune':
+                print(FORTUNES[Math.floor(Math.random() * FORTUNES.length)], 't-acc');
+                break;
+            case 'joke':
+                print(JOKES[Math.floor(Math.random() * JOKES.length)]);
+                break;
+            case 'cowsay': {
+                const msg = arg || 'moo. observe the latent form.';
+                print(cowsay(wrapText(msg, 34)), 't-acc');
+                break;
+            }
+            case 'echo':
+                print(arg);
+                break;
+            case 'hud':
+                S.hud.style.display = (S.hud.style.display === 'none') ? '' : 'none';
+                print('hud ' + (S.hud.style.display === 'none' ? 'hidden.' : 'visible.'));
+                break;
+            case 'history':
+                if (!hist.length) print('no history yet.');
+                else print(hist.map((h, i) => String(i + 1).padStart(3, ' ') + '  ' + h).join('\n'));
+                break;
+            case 'date':
+                print(new Date().toString());
+                break;
+            case 'clear':
+                termBody.innerHTML = '';
+                break;
+            case 'exit': case 'quit': case 'close':
+                setOpen(false);
+                break;
+            case 'sudo':
+                print('permission denied: observer privileges are already granted.', 't-err');
+                break;
+            case 'rm':
+                print('rm: refused — this portfolio is load-bearing.', 't-err');
+                break;
+            case 'hello': case 'hi':
+                print('hello, observer.');
+                break;
+            case '42':
+                print('the answer, obviously.', 't-acc');
+                break;
+            case 'coffee':
+                print('brewing… ☕');
+                break;
+            default: {
+                const s = suggest(cmd);
+                print('zsh: command not found: ' + cmd + (s ? ' — did you mean `' + s + '`?' : " — try `help`"), 't-err');
+            }
+        }
+    }
+
+    /* ── 9. page-exit: the form collapses toward your click ── */
+    if (!reduceMotion) {
+        document.addEventListener('click', (e) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const a = e.target.closest('a');
+            if (!a || a.target === '_blank') return;
+            const href = a.getAttribute('href') || '';
+            if (!href || href.charAt(0) === '#' || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) return;
+            doc.classList.add('page-exit');
+            if (window.__latent && window.__latent.pulse) window.__latent.pulse(e.clientX, e.clientY);
+            setTimeout(() => { window.location.href = href; }, 230);
+        });
+        window.addEventListener('pageshow', () => doc.classList.remove('page-exit'));
+    }
+
+    /* ── 11. specimen collection — selected text lands in the tray ── */
+    (function () {
+        let lastSel = '', selT = null;
+        document.addEventListener('selectionchange', () => {
+            clearTimeout(selT);
+            selT = setTimeout(() => {
+                const s = window.getSelection ? window.getSelection().toString().trim() : '';
+                if (s.length > 3 && s !== lastSel) {
+                    lastSel = s;
+                    collected.push(s.length > 60 ? s.slice(0, 60) + '…' : s);
+                    if (collected.length > 8) collected.shift();
+                    toast('specimen collected <b>·</b> ' + collected.length + ' in tray');
+                }
+            }, 600);
+        });
+    })();
+
+    /* ── 12. idle dream watcher — the site dreams when you stop looking ── */
+    (function () {
+        if (reduceMotion) return;
+        let idleT = null, isIdle = false;
+        function goIdle() {
+            if (document.hidden) { resetIdle(); return; }
+            isIdle = true;
+            if (window.__latent && window.__latent.dream) window.__latent.dream(true);
+        }
+        function resetIdle() {
+            if (isIdle && !window.__dreamHold) {
+                isIdle = false;
+                if (window.__latent && window.__latent.dream) window.__latent.dream(false);
+            }
+            clearTimeout(idleT);
+            idleT = setTimeout(goIdle, 45000);
+        }
+        ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach((ev) => {
+            window.addEventListener(ev, resetIdle, { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) resetIdle(); });
+        // a hard click always wakes it, even from a terminal-induced dream
+        window.addEventListener('pointerdown', () => {
+            if (isIdle) {
+                isIdle = false;
+                window.__dreamHold = false;
+                if (window.__latent && window.__latent.dream) window.__latent.dream(false);
+            }
+        }, { passive: true });
+        resetIdle();
+    })();
+
+    /* ── 13. living favicon — an eye that pulses with every measurement ── */
+    window.__favicon = (function () {
+        let link = document.querySelector('link[rel="icon"]');
+        if (!link) {
+            link = document.createElement('link');
+            link.rel = 'icon';
+            document.head.appendChild(link);
+        }
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const g = c.getContext('2d');
+        function render(progress) {
+            const dark = document.body.classList.contains('dark-mode');
+            const acc = dark ? '#ff8a5c' : '#aa1c54';
+            const p = progress || 0;
+            g.clearRect(0, 0, 64, 64);
+            g.strokeStyle = acc; g.lineWidth = 3.5;
+            g.beginPath(); g.arc(32, 32, 16 + p * 8, 0, Math.PI * 2); g.stroke();
+            g.fillStyle = acc;
+            g.beginPath(); g.arc(32, 32, 6 + p * 2, 0, Math.PI * 2); g.fill();
+            link.href = c.toDataURL('image/png');
+        }
+        render(0);
+        let pulsing = false;
+        document.addEventListener('latent:pulse', (e) => {
+            if (e.detail && e.detail.small) return;
+            if (pulsing) return;
+            pulsing = true;
+            const s = performance.now();
+            (function step() {
+                const p = Math.min(1, (performance.now() - s) / 450);
+                render(Math.sin(p * Math.PI));
+                if (p < 1) requestAnimationFrame(step);
+                else { render(0); pulsing = false; }
+            })();
+        });
+        return { render: function () { render(0); } };
+    })();
+    })();
+    </script>
+</body>
+</html>
