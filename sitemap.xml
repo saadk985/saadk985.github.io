@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://saadk.bio/</loc><priority>1.0</priority></url>
+  <url><loc>https://saadk.bio/about</loc><priority>0.9</priority></url>
+  <url><loc>https://saadk.bio/field_notes</loc><priority>0.7</priority></url>
+  <url><loc>https://saadk.bio/longreads</loc><priority>0.7</priority></url>
+  <url><loc>https://saadk.bio/research</loc><priority>0.7</priority></url>
+  <url><loc>https://saadk.bio/read_picks</loc><priority>0.5</priority></url>
+  <url><loc>https://saadk.bio/rabbit-holes</loc><priority>0.5</priority></url>
+  <url><loc>https://saadk.bio/tio</loc><priority>0.6</priority></url>
+  <url><loc>https://saadk.bio/field-notes/cemetery</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://saadk.bio/field-notes/street</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://saadk.bio/longreads/ownership</loc><lastmod>2026-10-15</lastmod></url>
+  <url><loc>https://saadk.bio/field-notes/Gen-AI</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://saadk.bio/field-notes/Photographic-Education</loc><lastmod>2026-09-12</lastmod></url>
+</urlset>
