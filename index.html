@@ -3,9 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Thoughts on biology, computer science & obviously on life. Field notes, long reads and research by M. Saad Khan.">
+    <title>M. Saad Khan — Biology, Computer Science &amp; Writing</title>
+    <meta name="description" content="Personal website of M. Saad Khan: field notes, long reads and research on biology, computer science and life. Read the latest writing.">
+    <meta name="author" content="M. Saad Khan">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#d4e6ea">
-    <title>M. Saad Khan — Latent Interface Studies</title>
+    <link rel="canonical" href="https://YOURDOMAIN.com/">
+
+    <!-- Open Graph / Twitter: controls how the link looks when shared -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="M. Saad Khan">
+    <meta property="og:title" content="M. Saad Khan — Biology, Computer Science &amp; Writing">
+    <meta property="og:description" content="Field notes, long reads and research on biology, computer science and life.">
+    <meta property="og:url" content="https://YOURDOMAIN.com/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://YOURDOMAIN.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="M. Saad Khan — Biology, Computer Science &amp; Writing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="M. Saad Khan — Biology, Computer Science &amp; Writing">
+    <meta name="twitter:description" content="Field notes, long reads and research on biology, computer science and life.">
+    <meta name="twitter:image" content="https://YOURDOMAIN.com/og-image.png">
+
+    <!-- Structured data: tells search engines that this site IS M. Saad Khan, and which profiles are the same person -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@graph": [
+                {
+                      "@type": "WebSite",
+                      "@id": "https://YOURDOMAIN.com/#website",
+                      "url": "https://YOURDOMAIN.com/",
+                      "name": "M. Saad Khan",
+                      "alternateName": "Latent Interface Studies",
+                      "inLanguage": "en",
+                      "publisher": {
+                            "@id": "https://YOURDOMAIN.com/#person"
+                      }
+                },
+                {
+                      "@type": "ProfilePage",
+                      "@id": "https://YOURDOMAIN.com/#profilepage",
+                      "url": "https://YOURDOMAIN.com/",
+                      "name": "M. Saad Khan — Biology, Computer Science & Writing",
+                      "isPartOf": {
+                            "@id": "https://YOURDOMAIN.com/#website"
+                      },
+                      "mainEntity": {
+                            "@id": "https://YOURDOMAIN.com/#person"
+                      }
+                },
+                {
+                      "@type": "Person",
+                      "@id": "https://YOURDOMAIN.com/#person",
+                      "name": "M. Saad Khan",
+                      "alternateName": "Saad Khan",
+                      "url": "https://YOURDOMAIN.com/",
+                      "description": "Writes field notes, long reads and research on biology and computer science.",
+                      "knowsAbout": [
+                            "Biology",
+                            "Computer Science"
+                      ],
+                      "sameAs": [
+                            "https://www.linkedin.com/in/saadk985/",
+                            "https://github.com/saadk985",
+                            "https://substack.com/@saadk985"
+                      ]
+                }
+          ]
+    }
+    </script>
     <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="%23aa1c54" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="%23aa1c54"/></svg>'>
     <script>document.documentElement.classList.add('js');</script>
     <style>
@@ -48,6 +116,13 @@
             transition: background-color 0.4s ease, color 0.4s ease;
         }
         a { color: inherit; text-decoration: none; }
+        /* SEO/a11y: real <h1> for crawlers & screen readers; the animated hero text stays as-is visually */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+        /* section label is now a real <h2>: neutralise default heading margins/weight so the look is unchanged */
+        h2.section-label { margin-top: 0; font-weight: 400; }
         .nav-list li.has-tag { display: flex; justify-content: space-between; align-items: center; width: 100%; }
         .nav-tag {
             display: inline-block; margin-left: 6px; font-family: var(--font-mono);
@@ -496,7 +571,7 @@
     <canvas id="gameCanvas"></canvas>
 
     <div class="container">
-        <nav class="sidebar" id="sidebar">
+        <nav class="sidebar" id="sidebar" aria-label="Main navigation">
             <div class="site-title"><a href="/"><span class="ttl">M. Saad Khan</span></a></div>
             <ul class="nav-list">
                 <li><a href="about">About</a></li>
@@ -511,23 +586,24 @@
             </ul>
             <hr class="divider">
             <ul class="nav-list">
-                <li><a href="https://www.linkedin.com/in/saadk985/">LinkedIn <span class="nav-icon">↗</span></a></li>
-                <li><a href="https://substack.com/@saadk985">Substack <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://www.linkedin.com/in/saadk985/" rel="me">LinkedIn <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://substack.com/@saadk985" rel="me">Substack <span class="nav-icon">↗</span></a></li>
                 <li><a href="mailto:msaadkhan985@gmail.com">Email <span class="nav-icon">↗</span></a></li>
-                <li><a href="https://github.com/saadk985">GitHub <span class="nav-icon">↗</span></a></li>
+                <li><a href="https://github.com/saadk985" rel="me">GitHub <span class="nav-icon">↗</span></a></li>
             </ul>
             <button class="toggle-light"><span>☾</span> Toggle Dark</button>
             <button class="toggle-sound" id="soundToggle" type="button"><span>○</span> sound: off</button>
         </nav>
 
         <main class="main-content">
+            <h1 class="sr-only">M. Saad Khan — field notes, long reads and research on biology &amp; computer science</h1>
             <div class="mobile-site-title"><a href="/"><span class="ttl">M. Saad Khan</span></a></div>
             <div class="bio">Thoughts on Biology, Computer Science &amp; obviously on life.</div>
-            <div class="section-label">Recent Writings</div>
+            <h2 class="section-label">Recent Writings</h2>
 
             <div class="article-list">
                 <div class="article-item">
-                    <div class="article-date">2026.12.03</div>
+                    <time class="article-date" datetime="2026-12-03">2026.12.03</time>
                     <a href="field-notes/cemetery" class="article-title"><span class="ttl">The Cemetery That Never Was</span></a>
                     <div class="article-tag">Field Notes</div>
                 </div>
@@ -535,7 +611,7 @@
 
             <div class="article-list">
                 <div class="article-item">
-                    <div class="article-date">2026.11.12</div>
+                    <time class="article-date" datetime="2026-11-12">2026.11.12</time>
                     <a href="field-notes/street" class="article-title"><span class="ttl">The Street That Stayed Still for 300 Million Years</span></a>
                     <div class="article-tag">Field Notes</div>
                 </div>
@@ -543,21 +619,21 @@
 
             <div class="article-list">
                 <div class="article-item">
-                    <div class="article-date">2026.10.15</div>
+                    <time class="article-date" datetime="2026-10-15">2026.10.15</time>
                     <a href="longreads/ownership" class="article-title"><span class="ttl">Who Owns a Discovery About You?</span></a>
                     <div class="article-tag">Longreads</div>
                 </div>
             </div>
             <div class="article-list">
                 <div class="article-item">
-                    <div class="article-date">2026.09.29</div>
+                    <time class="article-date" datetime="2026-09-29">2026.09.29</time>
                     <a href="field-notes/Gen-AI" class="article-title"><span class="ttl">Gen AI &amp; Expressivity Crisis</span></a>
                     <div class="article-tag">Field Notes</div>
                 </div>
             </div>
             <div class="article-list">
                 <div class="article-item">
-                    <div class="article-date">2026.09.12</div>
+                    <time class="article-date" datetime="2026-09-12">2026.09.12</time>
                     <a href="field-notes/Photographic-Education" class="article-title"><span class="ttl">Photographic Education &amp; The Way Out</span></a>
                     <div class="article-tag">Field Notes</div>
                 </div>
